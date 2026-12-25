@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <title>TypeSculpt 3D — 117 Languages</title>
+  <title>Peaches 🍑</title>
 
   <style>
     /* =====================================================================
@@ -15,14 +15,16 @@
        ===================================================================== */
     :root {
       --bg-base: #04050a;
-      --surface: rgba(10, 13, 21, 0.74);
-      --surface-elevated: rgba(12, 16, 26, 0.94);
-      --border: rgba(255, 255, 255, 0.11);
+      --surface: rgba(10, 14, 24, 0.72);
+      --surface-elevated: rgba(12, 17, 29, 0.94);
+      --border: rgba(255, 255, 255, 0.12);
       --border-subtle: rgba(255, 255, 255, 0.06);
       --border-accent: rgba(56, 189, 248, 0.55);
 
       --accent: #38bdf8;
-      --accent-glow: rgba(56, 189, 248, 0.22);
+      --gold: #fde68a;
+      --rose: #fda4af;
+      --accent-glow: rgba(56, 189, 248, 0.24);
       --accent-soft: rgba(56, 189, 248, 0.14);
 
       --text-primary: #f8fafc;
@@ -39,12 +41,9 @@
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
-      --shadow-float: 0 18px 48px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      --shadow-float: 0 18px 48px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.07);
     }
 
-    /* =====================================================================
-       Base Reset & Viewport
-       ===================================================================== */
     *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
@@ -91,8 +90,8 @@
       z-index: 2;
       pointer-events: none;
       background:
-        linear-gradient(to bottom, rgba(4, 5, 10, 0.56) 0%, transparent 18%, transparent 74%, rgba(4, 5, 10, 0.86) 100%),
-        radial-gradient(ellipse at center, transparent 54%, rgba(0, 0, 0, 0.65) 100%);
+        linear-gradient(to bottom, rgba(4, 5, 10, 0.58) 0%, transparent 18%, transparent 74%, rgba(4, 5, 10, 0.88) 100%),
+        radial-gradient(ellipse at center, transparent 52%, rgba(0, 0, 0, 0.68) 100%);
     }
 
     .warp-flash {
@@ -102,12 +101,43 @@
       pointer-events: none;
       opacity: 0;
       mix-blend-mode: screen;
-      background: radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.18) 0%, rgba(254, 240, 138, 0.08) 44%, transparent 76%);
+      background: radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.18) 0%, rgba(253, 230, 138, 0.09) 44%, transparent 76%);
       transition: opacity 0.08s linear;
     }
 
+    .hud-hidden .topbar,
+    .hud-hidden .dock,
+    .hud-hidden .sheet {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+    }
+    .topbar, .dock, .sheet {
+      transition: opacity 0.28s var(--ease-out), transform 0.28s var(--ease-out);
+    }
+
+    .show-hud-btn {
+      position: fixed;
+      right: 14px;
+      bottom: calc(14px + var(--safe-bottom));
+      z-index: 20;
+      display: none;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      backdrop-filter: blur(18px);
+      box-shadow: var(--shadow-float);
+    }
+    .hud-hidden .show-hud-btn { display: inline-flex; align-items: center; gap: 6px; }
+
     /* =====================================================================
-       Chrome: Header, Tooltip, Upload Card, Sheet & Dock
+       Chrome
        ===================================================================== */
     .topbar {
       position: fixed;
@@ -142,22 +172,17 @@
     .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
     .brand__dot {
       width: 8px; height: 8px; border-radius: 50%;
-      background: var(--accent); box-shadow: 0 0 12px var(--accent), 0 0 4px #fff; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--accent), var(--gold));
+      box-shadow: 0 0 12px var(--accent), 0 0 4px #fff; flex-shrink: 0;
     }
-    .brand__title { font-size: 0.88rem; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; }
-    .brand__badge {
-      font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.04em;
-      color: var(--text-muted); padding: 2px 8px; border-radius: 999px;
-      background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border-subtle); white-space: nowrap;
-    }
+    .brand__title { font-size: 0.94rem; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; }
 
     .top-actions { display: flex; align-items: center; gap: 6px; }
 
     .hint-pill {
       padding: 5px 14px; border-radius: 999px; font-size: 0.7rem; letter-spacing: 0.01em;
-      color: var(--text-secondary); background: rgba(10, 13, 21, 0.72);
+      color: var(--text-secondary); background: rgba(10, 14, 24, 0.72);
       border: 1px solid var(--border-subtle); backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px); transition: opacity 0.35s ease, transform 0.35s var(--ease-out);
     }
     .hint-pill.hidden { opacity: 0; transform: translateY(-6px); pointer-events: none; }
 
@@ -183,8 +208,7 @@
     .drop-card {
       width: min(100%, 368px); padding: 36px 26px 28px; text-align: center; border-radius: var(--radius-xl);
       background: var(--surface-elevated); border: 1px solid var(--border);
-      backdrop-filter: blur(28px) saturate(140%); -webkit-backdrop-filter: blur(28px) saturate(140%);
-      box-shadow: 0 32px 96px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      backdrop-filter: blur(28px) saturate(140%); box-shadow: 0 32px 96px rgba(0, 0, 0, 0.85);
     }
     .drop-card__eyebrow {
       display: inline-block; font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: 0.12em;
@@ -198,7 +222,7 @@
     .tooltip {
       position: fixed; z-index: 15; pointer-events: none; max-width: min(270px, calc(100vw - 24px));
       padding: 9px 14px; border-radius: 999px; background: rgba(10, 14, 22, 0.94);
-      border: 1px solid rgba(255, 255, 255, 0.18); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.18); backdrop-filter: blur(20px);
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.78); font-size: 0.8rem; line-height: 1.2;
       transition: opacity 0.16s ease, transform 0.18s var(--ease-out);
     }
@@ -212,9 +236,7 @@
       margin: 0 auto; z-index: 14; max-height: 56dvh; overflow-y: auto; -webkit-overflow-scrolling: touch;
       touch-action: pan-y; padding: 12px 20px 20px; border-radius: var(--radius-lg);
       background: var(--surface-elevated); border: 1px solid var(--border);
-      backdrop-filter: blur(28px) saturate(140%); -webkit-backdrop-filter: blur(28px) saturate(140%);
-      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.88), inset 0 1px 0 rgba(255, 255, 255, 0.07);
-      transition: transform 0.28s var(--ease-out), opacity 0.22s ease;
+      backdrop-filter: blur(28px) saturate(140%); box-shadow: 0 28px 72px rgba(0, 0, 0, 0.88);
     }
     .sheet.collapsed { transform: translateY(calc(100% + 140px)); opacity: 0; pointer-events: none; }
     .sheet__handle { width: 44px; height: 5px; border-radius: 999px; background: rgba(255, 255, 255, 0.24); margin: 0 auto 16px; cursor: pointer; }
@@ -237,13 +259,13 @@
     }
     .chip:active { transform: scale(0.96); }
     .chip.active { background: var(--accent-soft); border-color: var(--border-accent); color: var(--accent); }
+    .chip--wide { grid-column: 1 / -1; }
 
     .dock {
       position: fixed; left: 12px; right: 12px; bottom: calc(12px + var(--safe-bottom)); max-width: 520px;
       margin: 0 auto; z-index: 12; padding: 8px 8px 7px; border-radius: var(--radius-lg);
       background: var(--surface); border: 1px solid var(--border);
-      backdrop-filter: blur(24px) saturate(140%); -webkit-backdrop-filter: blur(24px) saturate(140%);
-      box-shadow: var(--shadow-float);
+      backdrop-filter: blur(24px) saturate(140%); box-shadow: var(--shadow-float);
     }
     .dock__grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
     .dock .btn { flex-direction: column; gap: 4px; min-height: 58px; padding: 6px 4px; font-size: 0.69rem; border-radius: 16px; }
@@ -253,7 +275,6 @@
     }
 
     @media (max-width: 400px) {
-      .brand__badge { display: none; }
       .dock .btn { font-size: 0.65rem; }
     }
   </style>
@@ -263,12 +284,13 @@
   <div class="vignette" aria-hidden="true"></div>
   <div class="warp-flash" id="warpFlash" aria-hidden="true"></div>
 
+  <button type="button" class="show-hud-btn" id="showHudBtn">Show UI</button>
+
   <header class="topbar">
     <div class="bar">
       <div class="brand">
         <span class="brand__dot" aria-hidden="true"></span>
-        <span class="brand__title">TypeSculpt 3D</span>
-        <span class="brand__badge">117 LANG</span>
+        <span class="brand__title">Peaches 🍑</span>
       </div>
       <div class="top-actions">
         <button type="button" class="btn btn--ghost hidden" id="resetBtn">Reset</button>
@@ -311,8 +333,8 @@
       <input id="contrastSlider" type="range" min="0.8" max="2.0" step="0.02" value="1.10" />
     </div>
     <div class="control">
-      <div class="control__header"><label for="warmthSlider">Warm Highlight Glow</label><strong class="control__value" id="warmthVal">10%</strong></div>
-      <input id="warmthSlider" type="range" min="0" max="1" step="0.02" value="0.10" />
+      <div class="control__header"><label for="warmthSlider">Warm Highlight Glow</label><strong class="control__value" id="warmthVal">14%</strong></div>
+      <input id="warmthSlider" type="range" min="0" max="1" step="0.02" value="0.14" />
     </div>
     <div class="control">
       <div class="control__header"><label for="depthSlider">3D Relief Depth</label><strong class="control__value" id="depthVal">24</strong></div>
@@ -323,8 +345,8 @@
       <input id="detailSlider" type="range" min="160" max="512" step="8" value="280" />
     </div>
     <div class="control">
-      <div class="control__header"><label for="starSlider">Star Shine</label><strong class="control__value" id="starVal">115%</strong></div>
-      <input id="starSlider" type="range" min="0" max="2.2" step="0.05" value="1.15" />
+      <div class="control__header"><label for="starSlider">Star Shine</label><strong class="control__value" id="starVal">120%</strong></div>
+      <input id="starSlider" type="range" min="0" max="2.2" step="0.05" value="1.20" />
     </div>
 
     <div class="chip-grid">
@@ -332,6 +354,7 @@
       <button type="button" class="chip active" id="starsBtn">Stars: On</button>
       <button type="button" class="chip" id="replayBtn">Replay Zoom</button>
       <button type="button" class="chip" id="exportBtn">Save PNG</button>
+      <button type="button" class="chip chip--wide" id="hideHudBtn">Pure Fullscreen Mode (Hide UI)</button>
     </div>
   </aside>
 
@@ -364,9 +387,6 @@
   <script type="module">
     import * as THREE from "https://unpkg.com/three@0.169.0/build/three.module.js";
 
-    /* -------------------------------------------------------------------
-       1. Constants & Configuration
-       ------------------------------------------------------------------- */
     const BASE_PHRASES = [
       ["ENGLISH", "I love you"], ["DUTCH", "Ik hou van jou"], ["SPANISH", "Te quiero"],
       ["FRENCH", "Je t'aime"], ["GERMAN", "Ich liebe dich"], ["ITALIAN", "Ti amo"],
@@ -385,31 +405,15 @@
     const IS_MOBILE = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || window.innerWidth < 720;
 
     const CONFIG = {
-      planeWidth: 280,
-      assembleMs: 1650,
-      minZoom: 0.35,
-      maxZoom: 40.0,
-      starCount: IS_MOBILE ? 900 : 1600,
-      meteorCount: IS_MOBILE ? 10 : 16,
-      warpLines: IS_MOBILE ? 96 : 160,
+      planeWidth: 280, assembleMs: 1650, minZoom: 0.35, maxZoom: 40.0,
+      starCount: IS_MOBILE ? 900 : 1600, meteorCount: IS_MOBILE ? 10 : 16, warpLines: IS_MOBILE ? 96 : 160,
       defaults: {
-        clarity: 0.90,
-        contrast: 1.10,
-        warmth: 0.10,
-        depth: 24,
-        detail: IS_MOBILE ? 280 : 420,
-        starGain: 1.15,
-        starsOn: true,
-        mono: false,
-        spin: false,
-        panMode: false,
-        zoom: 1.0
+        clarity: 0.90, contrast: 1.10, warmth: 0.14, depth: 24,
+        detail: IS_MOBILE ? 280 : 420, starGain: 1.20, starsOn: true,
+        mono: false, spin: false, panMode: false, zoom: 1.0
       }
     };
 
-    /* -------------------------------------------------------------------
-       2. DOM & Math Utilities
-       ------------------------------------------------------------------- */
     const $ = (id) => document.getElementById(id);
     const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
     const easeOutQuint = (t) => 1 - Math.pow(1 - t, 5);
@@ -422,13 +426,11 @@
       contrast: $("contrastSlider"), contrastVal: $("contrastVal"), warmth: $("warmthSlider"), warmthVal: $("warmthVal"),
       depth: $("depthSlider"), depthVal: $("depthVal"), detail: $("detailSlider"), detailVal: $("detailVal"),
       starSlider: $("starSlider"), starVal: $("starVal"), monoBtn: $("monoBtn"), starsBtn: $("starsBtn"),
-      replayBtn: $("replayBtn"), exportBtn: $("exportBtn"), frontBtn: $("frontBtn"), backBtn: $("backBtn"),
-      panBtn: $("panBtn"), spinBtn: $("spinBtn"), resetBtn: $("resetBtn"), dockMeta: $("dockMeta")
+      replayBtn: $("replayBtn"), exportBtn: $("exportBtn"), hideHudBtn: $("hideHudBtn"), showHudBtn: $("showHudBtn"),
+      frontBtn: $("frontBtn"), backBtn: $("backBtn"), panBtn: $("panBtn"), spinBtn: $("spinBtn"),
+      resetBtn: $("resetBtn"), dockMeta: $("dockMeta")
     };
 
-    /* -------------------------------------------------------------------
-       3. Renderer & Scene Setup
-       ------------------------------------------------------------------- */
     const renderer = new THREE.WebGLRenderer({
       canvas: ui.canvas, antialias: true, preserveDrawingBuffer: true, powerPreference: "high-performance"
     });
@@ -436,7 +438,7 @@
     renderer.setPixelRatio(pixelRatio);
     renderer.setClearColor(0x04050a, 1);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.05;
+    renderer.toneMappingExposure = 1.06;
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.02, 5000);
@@ -448,19 +450,12 @@
     const sampleCtx = sampleCanvas.getContext("2d", { willReadFrequently: true });
 
     const state = {
-      img: null,
-      ...CONFIG.defaults,
-      baseZ: 460,
+      img: null, ...CONFIG.defaults, baseZ: 460,
       target: { x: 0, y: 0, z: 460, panX: 0, panY: 0 },
       cur: { x: 0, y: 0, z: 460, panX: 0, panY: 0 },
       vel: { x: 0, y: 0, panX: 0, panY: 0 },
-      rotEnergy: 0,
-      rotDir: 1,
-      zoomWarp: 0,
-      zoomPulse: 0,
-      zoomDir: 1,
-      assembling: false,
-      animStart: 0
+      rotEnergy: 0, rotDir: 1, zoomWarp: 0, zoomPulse: 0, zoomDir: 1,
+      assembling: false, animStart: 0
     };
 
     ui.detail.value = state.detail;
@@ -471,9 +466,6 @@
       return degY > 90 && degY < 270 ? -1 : 1;
     }
 
-    /* -------------------------------------------------------------------
-       4. Procedural GPU Layers (Atlas, Nebula Dome, Stars, Meteors, Dual Warp)
-       ------------------------------------------------------------------- */
     function createAtlas() {
       const cols = 2, cw = 1280, ch = 112, rows = Math.ceil(PHRASES.length / cols);
       const canvas = document.createElement("canvas");
@@ -498,24 +490,16 @@
 
       const tex = new THREE.CanvasTexture(canvas);
       tex.colorSpace = THREE.SRGBColorSpace;
-      tex.minFilter = THREE.LinearMipmapLinearFilter;
-      tex.magFilter = THREE.LinearFilter;
-      tex.generateMipmaps = true;
-      tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+      tex.minFilter = THREE.LinearMipmapLinearFilter; tex.magFilter = THREE.LinearFilter;
+      tex.generateMipmaps = true; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
       return { tex, entries };
     }
 
     function createOrbitalNebula() {
       const mat = new THREE.ShaderMaterial({
         side: THREE.BackSide, depthWrite: false,
-        uniforms: {
-          uTime: { value: 0 }, uRotEnergy: { value: 0 }, uRotDir: { value: 1 },
-          uWarp: { value: 0 }, uGather: { value: 0 }
-        },
-        vertexShader: `
-          varying vec3 vDir;
-          void main() { vDir = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }
-        `,
+        uniforms: { uTime: { value: 0 }, uRotEnergy: { value: 0 }, uRotDir: { value: 1 }, uWarp: { value: 0 }, uGather: { value: 0 } },
+        vertexShader: `varying vec3 vDir; void main() { vDir = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
         fragmentShader: `
           uniform float uTime, uRotEnergy, uRotDir, uWarp, uGather;
           varying vec3 vDir;
@@ -524,11 +508,11 @@
             float angle = atan(d.y, d.x) + d.z * 1.35 - uTime * 0.08 * uRotDir;
             float bandA = 0.5 + 0.5 * sin(angle * 3.0 + d.y * 5.0);
             float bandB = 0.5 + 0.5 * cos(angle * 5.0 - d.x * 4.0 + uTime * 0.14);
-            float rim = pow(clamp(1.0 - abs(d.z), 0.0, 1.0), 2.2);
-            vec3 col = vec3(0.015, 0.02, 0.04);
+            float rim = pow(clamp(1.0 - abs(d.z), 0.0, 1.0), 2.1);
+            vec3 col = vec3(0.014, 0.019, 0.038);
             float energy = clamp(uRotEnergy * 0.22 + uWarp * 0.65 + uGather * 0.45, 0.0, 1.25);
-            col += vec3(0.08, 0.42, 0.66) * (0.24 + 0.42 * energy) * bandA * (0.45 + 0.55 * rim);
-            col += vec3(0.68, 0.56, 0.24) * (0.08 + 0.24 * energy) * pow(bandB, 3.0) * rim;
+            col += vec3(0.10, 0.46, 0.72) * (0.28 + 0.42 * energy) * bandA * (0.45 + 0.55 * rim);
+            col += vec3(0.76, 0.62, 0.30) * (0.10 + 0.26 * energy) * pow(bandB, 3.0) * rim;
             gl_FragColor = vec4(col, 1.0);
           }
         `
@@ -539,8 +523,7 @@
     function createStarfield() {
       const n = CONFIG.starCount;
       const pos = new Float32Array(n * 3), sizes = new Float32Array(n), phases = new Float32Array(n), tints = new Float32Array(n * 3);
-      const palette = [new THREE.Color(0xffffff), new THREE.Color(0xbae6fd), new THREE.Color(0xfef08a), new THREE.Color(0xe0e7ff)];
-
+      const palette = [new THREE.Color(0xffffff), new THREE.Color(0xbae6fd), new THREE.Color(0xfef08a), new THREE.Color(0xfda4af)];
       for (let i = 0; i < n; i++) {
         const theta = Math.random() * Math.PI * 2, phi = Math.acos(2 * Math.random() - 1);
         const r = 340 + Math.pow(Math.random(), 0.7) * 1200;
@@ -552,7 +535,6 @@
         const c = palette[i % palette.length];
         tints[i * 3] = c.r; tints[i * 3 + 1] = c.g; tints[i * 3 + 2] = c.b;
       }
-
       const geo = new THREE.BufferGeometry();
       geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
       geo.setAttribute("aSize", new THREE.BufferAttribute(sizes, 1));
@@ -570,8 +552,7 @@
             float dist = max(1.0, -mv.z);
             float wave = 0.5 + 0.5 * sin(uTime * 2.5 + aPhase);
             vTwinkle = 0.38 + 0.92 * pow(wave, 1.9);
-            float boost = clamp(uWarp * 0.45 + uRotEnergy * 0.08, 0.0, 0.58);
-            vTint = mix(aTint, vec3(0.45, 0.85, 1.0), boost);
+            vTint = mix(aTint, vec3(0.45, 0.85, 1.0), clamp(uWarp * 0.45 + uRotEnergy * 0.08, 0.0, 0.58));
             gl_PointSize = clamp((aSize * uPixelRatio * (360.0 + uWarp * 240.0 + uRotEnergy * 24.0)) / dist, 1.4, 14.0);
             gl_Position = projectionMatrix * mv;
           }
@@ -580,8 +561,7 @@
           uniform float uGain; varying float vTwinkle; varying vec3 vTint;
           void main() {
             vec2 c = gl_PointCoord * 2.0 - 1.0;
-            float r2 = dot(c, c);
-            if (r2 > 1.0) discard;
+            float r2 = dot(c, c); if (r2 > 1.0) discard;
             float halo = exp(-r2 * 3.4) * 0.42;
             float core = exp(-r2 * 11.5);
             float rays = (exp(-abs(c.x) * 18.0) + exp(-abs(c.y) * 18.0)) * exp(-r2 * 2.6) * 0.65;
@@ -600,11 +580,10 @@
       const geo = new THREE.BufferGeometry();
       geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
       geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
-
       const lines = new THREE.LineSegments(geo, new THREE.LineBasicMaterial({
         vertexColors: true, transparent: true, opacity: 0.96, depthWrite: false, blending: THREE.AdditiveBlending
       }));
-      const palette = [0xffffff, 0xbae6fd, 0xfef08a, 0x7dd3fc, 0xfde68a];
+      const palette = [0xffffff, 0xbae6fd, 0xfef08a, 0x7dd3fc, 0xfda4af];
       const meteors = Array.from({ length: count }, (_, i) => ({
         active: false, cooldown: 0.15 + Math.random() * 2.8, age: 0, life: 0.7, tailLen: 70,
         pos: new THREE.Vector3(), dir: new THREE.Vector3(), speed: 560, tint: new THREE.Color(palette[i % palette.length])
@@ -625,7 +604,6 @@
         const posAttr = geo.attributes.position, colAttr = geo.attributes.color;
         const strength = Math.min(2.2, gain * (0.95 + warp * 0.9 + rotEnergy * 0.1));
         const burstChance = (0.35 + warp * 1.4 + rotEnergy * 0.2) * dt;
-
         for (let i = 0; i < count; i++) {
           const m = meteors[i], base = i * 6;
           if (!m.active) {
@@ -644,7 +622,6 @@
           m.pos.addScaledVector(m.dir, m.speed * (1 + warp * 1.35 + rotEnergy * 0.12) * dt);
           const headAlpha = Math.sin((m.age / m.life) * Math.PI) * strength;
           const tail = m.tailLen * (1 + warp * 0.85 + rotEnergy * 0.08);
-
           positions[base] = m.pos.x; positions[base + 1] = m.pos.y; positions[base + 2] = m.pos.z;
           positions[base + 3] = m.pos.x - m.dir.x * tail; positions[base + 4] = m.pos.y - m.dir.y * tail; positions[base + 5] = m.pos.z - m.dir.z * tail;
           colors[base] = m.tint.r * headAlpha; colors[base + 1] = m.tint.g * headAlpha; colors[base + 2] = m.tint.b * headAlpha;
@@ -652,7 +629,6 @@
         }
         posAttr.needsUpdate = true; colAttr.needsUpdate = true;
       }
-
       return { mesh: lines, update };
     }
 
@@ -662,39 +638,28 @@
       const geo = new THREE.BufferGeometry();
       geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
       geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
-
       const rays = Array.from({ length: n }, (_, i) => ({
-        side: i % 2 === 0 ? 1 : -1,
-        angle: Math.random() * Math.PI * 2,
-        radius: 50 + Math.random() * 250,
-        zOffset: Math.random() * 280,
-        len: 36 + Math.random() * 96,
-        hue: Math.random()
+        side: i % 2 === 0 ? 1 : -1, angle: Math.random() * Math.PI * 2,
+        radius: 50 + Math.random() * 250, zOffset: Math.random() * 280,
+        len: 36 + Math.random() * 96, hue: Math.random()
       }));
-
       const mesh = new THREE.LineSegments(geo, new THREE.LineBasicMaterial({
         vertexColors: true, transparent: true, opacity: 0.92, depthWrite: false, blending: THREE.AdditiveBlending
       }));
-
       function update(warp, zoomDir, sideSign, now) {
         mesh.visible = warp > 0.02;
         if (!mesh.visible) return;
         const posAttr = geo.attributes.position, colAttr = geo.attributes.color;
         const dirSign = (zoomDir >= 0 ? -1 : 1) * sideSign;
-
         for (let i = 0; i < n; i++) {
           const r = rays[i], base = i * 6;
           const swirl = r.angle + now * 0.00055 * r.side * warp;
           const x = Math.cos(swirl) * r.radius, y = Math.sin(swirl) * r.radius;
           const spanZ = 24 + ((now * 0.22 + r.zOffset) % 280);
-          const z0 = r.side * spanZ;
-          const z1 = z0 + r.side * dirSign * r.len * (0.45 + warp * 1.95);
-
+          const z0 = r.side * spanZ, z1 = z0 + r.side * dirSign * r.len * (0.45 + warp * 1.95);
           positions[base] = x; positions[base + 1] = y; positions[base + 2] = z0;
           positions[base + 3] = x * 1.07; positions[base + 4] = y * 1.07; positions[base + 5] = z1;
-
-          const isGold = r.hue > 0.65;
-          const alpha = warp * 0.96;
+          const isGold = r.hue > 0.65, alpha = warp * 0.96;
           colors[base] = (isGold ? 0.99 : 0.22) * alpha;
           colors[base + 1] = (isGold ? 0.94 : 0.74) * alpha;
           colors[base + 2] = (isGold ? 0.55 : 0.98) * alpha;
@@ -702,7 +667,6 @@
         }
         posAttr.needsUpdate = true; colAttr.needsUpdate = true;
       }
-
       return { mesh, update };
     }
 
@@ -713,26 +677,18 @@
     const warpLines = createDualSideWarpLines();
     cosmosGroup.add(nebulaDome, starfield, shootingStars.mesh, warpLines.mesh);
 
-    /* -------------------------------------------------------------------
-       5. Camera, Zoom & Sculpture Builder
-       ------------------------------------------------------------------- */
     function syncZoomUI(zoom) {
       const clamped = clamp(zoom, CONFIG.minZoom, CONFIG.maxZoom);
       ui.zoom.value = clamped.toFixed(2);
       ui.zoomVal.textContent = `${clamped.toFixed(1)}×`;
       ui.dockMeta.textContent = `117 LANGUAGES • ${clamped.toFixed(1)}× ZOOM • DEPTH ${state.depth}`;
-
-      const hasOffset =
-        state.img &&
-        (Math.abs(clamped - 1) > 0.08 || Math.abs(state.target.panX) > 6 ||
-          Math.abs(state.target.panY) > 6 || Math.abs(state.target.x) > 0.08 || Math.abs(state.target.y) > 0.08);
+      const hasOffset = state.img && (Math.abs(clamped - 1) > 0.08 || Math.abs(state.target.panX) > 6 || Math.abs(state.target.panY) > 6 || Math.abs(state.target.x) > 0.08 || Math.abs(state.target.y) > 0.08);
       ui.resetBtn.classList.toggle("hidden", !hasOffset);
     }
 
     function zoomToDistance(zoom) {
       const logRatio = Math.log(zoom) / Math.log(CONFIG.maxZoom);
-      const minZ = Math.max(8, state.baseZ * 0.025);
-      const maxZ = state.baseZ / CONFIG.minZoom;
+      const minZ = Math.max(8, state.baseZ * 0.025), maxZ = state.baseZ / CONFIG.minZoom;
       return clamp(state.baseZ * Math.pow(minZ / state.baseZ, clamp(logRatio, 0, 1.35)), minZ, maxZ);
     }
 
@@ -744,11 +700,9 @@
         state.zoomWarp = Math.min(1.45, state.zoomWarp + Math.min(0.9, Math.abs(delta) * 0.16 + 0.2));
         state.zoomPulse = Math.min(1.0, state.zoomPulse + 0.55);
       }
-
       const sideSign = getFacingSideSign();
       const nx = (anchorX / Math.max(1, window.innerWidth) - 0.5) * 2 * sideSign;
       const ny = -(anchorY / Math.max(1, window.innerHeight) - 0.5) * 2;
-
       if (zoom <= 1.02) { state.target.panX *= 0.25; state.target.panY *= 0.25; }
       else if (zoom > state.zoom) {
         const depthFactor = Math.min(1.0, (zoom - state.zoom) / Math.max(0.4, zoom));
@@ -756,10 +710,7 @@
         state.target.panX = clamp(state.target.panX - nx * 42 * depthFactor, -maxPan, maxPan);
         state.target.panY = clamp(state.target.panY - ny * 42 * depthFactor, -maxPan, maxPan);
       }
-
-      state.zoom = zoom;
-      state.target.z = zoomToDistance(zoom);
-      syncZoomUI(zoom);
+      state.zoom = zoom; state.target.z = zoomToDistance(zoom); syncZoomUI(zoom);
     }
 
     function resize() {
@@ -789,7 +740,6 @@
         photoRects[i * 4] = items[i].pu0; photoRects[i * 4 + 1] = items[i].pv0;
         photoRects[i * 4 + 2] = items[i].pu1; photoRects[i * 4 + 3] = items[i].pv1;
       }
-
       const geo = new THREE.PlaneGeometry(1, 1);
       geo.setAttribute("aUvRect", new THREE.InstancedBufferAttribute(uvRects, 4));
       geo.setAttribute("aPhotoRect", new THREE.InstancedBufferAttribute(photoRects, 4));
@@ -818,10 +768,9 @@
           }
         `,
         fragmentShader: `
-          uniform sampler2D uAtlas; uniform sampler2D uPhoto;
-          uniform float uOpacity, uWarmth, uClarity, uContrast, uMono;
-          uniform float uZoomReveal, uWarp, uGather, uRotEnergy, uSideSign;
-          varying vec2 vUv; varying vec2 vPhotoUv; varying vec3 vCol;
+          uniform sampler2D uAtlas, uPhoto;
+          uniform float uOpacity, uWarmth, uClarity, uContrast, uMono, uZoomReveal, uWarp, uGather, uRotEnergy, uSideSign;
+          varying vec2 vUv, vPhotoUv; varying vec3 vCol;
           void main() {
             float glyph = smoothstep(0.16, 0.80, texture2D(uAtlas, vUv).a);
             float split = ((uWarp * 0.0048) + (uRotEnergy * 0.0005)) * uSideSign;
@@ -833,8 +782,8 @@
             if (uMono > 0.5) hdCol = vec3(dot(hdCol, vec3(0.299, 0.587, 0.114)));
             vec3 baseCol = clamp((mix(vCol, hdCol, 0.94) - 0.5) * uContrast + 0.5, 0.0, 1.0);
             float lum = dot(baseCol, vec3(0.299, 0.587, 0.114));
-            vec3 warmTint = mix(vec3(1.0), vec3(1.12, 0.99, 0.90), smoothstep(0.55, 0.97, lum) * uWarmth);
-            float glyphMod = mix(mix(0.95, 1.14, glyph), mix(0.62, 1.42, glyph), uZoomReveal);
+            vec3 warmTint = mix(vec3(1.0), vec3(1.14, 0.99, 0.91), smoothstep(0.55, 0.97, lum) * uWarmth);
+            float glyphMod = mix(mix(0.95, 1.15, glyph), mix(0.62, 1.42, glyph), uZoomReveal);
             vec3 gatherGlow = mix(vec3(0.22, 0.74, 0.98), vec3(0.99, 0.94, 0.55), glyph) * uGather * 0.75;
             vec3 rotRim = vec3(0.22, 0.74, 0.98) * (uRotEnergy * 0.04 + uWarp * 0.12) * (1.0 - glyph * 0.5);
             vec3 col = baseCol * warmTint * glyphMod + gatherGlow + rotRim;
@@ -846,7 +795,6 @@
         `,
         transparent: true, depthWrite: !isBack, side: THREE.DoubleSide
       });
-
       const inst = new THREE.InstancedMesh(geo, mat, n);
       inst.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
       return inst;
@@ -854,71 +802,49 @@
 
     function applyInstanceMatrices(progress = 1) {
       if (!frontMesh || !backMesh || !buf || count === 0) return;
-      const p = clamp(progress, 0, 1);
-      const swirl = (1 - easeOutQuint(p)) * 1.45;
-      const pulseScale = 1 + state.zoomPulse * 0.045;
-
+      const p = clamp(progress, 0, 1), swirl = (1 - easeOutQuint(p)) * 1.45, pulseScale = 1 + state.zoomPulse * 0.045;
       for (let i = 0; i < count; i++) {
-        const i3 = i * 3;
-        const e = p >= 1 ? 1 : easeOutQuint(clamp((p - (i % 24) * 0.005) / 0.88, 0, 1));
+        const i3 = i * 3, e = p >= 1 ? 1 : easeOutQuint(clamp((p - (i % 24) * 0.005) / 0.88, 0, 1));
         const sx = buf.start[i3], sy = buf.start[i3 + 1], sz = buf.start[i3 + 2];
         const tx = buf.front[i3], ty = buf.front[i3 + 1], tz = buf.front[i3 + 2];
-
         const bx = sx + (tx - sx) * e, by = sy + (ty - sy) * e;
         const cosS = Math.cos(swirl * (0.4 + (i % 7) * 0.12)), sinS = Math.sin(swirl * (0.4 + (i % 7) * 0.12));
         const px = bx * cosS - by * sinS, py = bx * sinS + by * cosS;
         const popScale = (1 + Math.sin(p * Math.PI) * 0.22) * pulseScale;
 
-        dummy.position.set(px, py, sz + (tz - sz) * e);
-        dummy.rotation.set(0, 0, swirl * 0.35);
-        dummy.scale.set(buf.scale[i * 2] * popScale, buf.scale[i * 2 + 1] * popScale, 1);
-        dummy.updateMatrix();
+        dummy.position.set(px, py, sz + (tz - sz) * e); dummy.rotation.set(0, 0, swirl * 0.35);
+        dummy.scale.set(buf.scale[i * 2] * popScale, buf.scale[i * 2 + 1] * popScale, 1); dummy.updateMatrix();
         frontMesh.setMatrixAt(i, dummy.matrix);
 
-        const bz = buf.back[i3 + 2];
-        dummy.position.set(px, py, sz + (bz - sz) * e);
-        dummy.rotation.set(0, Math.PI, swirl * 0.35);
-        dummy.updateMatrix();
-        backMesh.setMatrixAt(i, dummy.matrix);
+        dummy.position.set(px, py, sz + (buf.back[i3 + 2] - sz) * e); dummy.rotation.set(0, Math.PI, swirl * 0.35);
+        dummy.updateMatrix(); backMesh.setMatrixAt(i, dummy.matrix);
       }
-
-      frontMesh.instanceMatrix.needsUpdate = true;
-      backMesh.instanceMatrix.needsUpdate = true;
+      frontMesh.instanceMatrix.needsUpdate = true; backMesh.instanceMatrix.needsUpdate = true;
     }
 
     function buildSculpture() {
       if (!state.img) return;
       disposeMesh();
-
       photoTex = new THREE.Texture(state.img);
-      photoTex.colorSpace = THREE.SRGBColorSpace;
-      photoTex.minFilter = THREE.LinearMipmapLinearFilter;
-      photoTex.magFilter = THREE.LinearFilter;
-      photoTex.generateMipmaps = true;
-      photoTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-      photoTex.needsUpdate = true;
+      photoTex.colorSpace = THREE.SRGBColorSpace; photoTex.minFilter = THREE.LinearMipmapLinearFilter;
+      photoTex.magFilter = THREE.LinearFilter; photoTex.generateMipmaps = true;
+      photoTex.anisotropy = renderer.capabilities.getMaxAnisotropy(); photoTex.needsUpdate = true;
 
-      const img = state.img, aspect = img.height / img.width;
-      const cols = state.detail, rows = Math.max(140, Math.round(cols * aspect));
-
+      const img = state.img, aspect = img.height / img.width, cols = state.detail, rows = Math.max(140, Math.round(cols * aspect));
       sampleCanvas.width = cols; sampleCanvas.height = rows;
-      sampleCtx.filter = `contrast(${state.contrast}) saturate(${state.mono ? 0 : 1.14}) brightness(1.02)`;
-      sampleCtx.drawImage(img, 0, 0, cols, rows);
-      sampleCtx.filter = "none";
+      sampleCtx.filter = `contrast(${state.contrast}) saturate(${state.mono ? 0 : 1.16}) brightness(1.03)`;
+      sampleCtx.drawImage(img, 0, 0, cols, rows); sampleCtx.filter = "none";
       const pixels = sampleCtx.getImageData(0, 0, cols, rows).data;
 
-      const pw = CONFIG.planeWidth, ph = pw * aspect, cw = pw / cols, ch = ph / rows;
-      const items = []; let cursor = 0;
-
+      const pw = CONFIG.planeWidth, ph = pw * aspect, cw = pw / cols, ch = ph / rows, items = [];
+      let cursor = 0;
       for (let y = 0; y < rows; y++) {
         const ny = (y / rows - 0.5) * 2;
         let x = 0;
         while (x < cols) {
           if (pixels[(y * cols + x) * 4 + 3] < 20) { x++; continue; }
-          const entry = atlas.entries[cursor++ % atlas.entries.length];
-          const span = Math.min(entry.span, cols - x);
+          const entry = atlas.entries[cursor++ % atlas.entries.length], span = Math.min(entry.span, cols - x);
           if (span < 1) break;
-
           let r = 0, g = 0, b = 0, luma = 0;
           for (let s = 0; s < span; s++) {
             const p = (y * cols + x + s) * 4;
@@ -926,13 +852,11 @@
             luma += (0.299 * pixels[p] + 0.587 * pixels[p + 1] + 0.114 * pixels[p + 2]) / 255;
           }
           luma /= span;
-
           const nx = ((x + span * 0.5) / cols - 0.5) * 2;
           const dome = Math.max(0, 1 - (nx * nx * 0.75 + ny * ny * 0.6)) * state.depth * 0.25;
           const tx = ((x + span * 0.5) / cols - 0.5) * pw, ty = (0.5 - y / rows) * ph;
           const fz = (luma - 0.5) * state.depth + dome, bz = -fz - state.depth * 0.42;
           const ang = Math.random() * Math.PI * 2, rad = 95 + Math.random() * 145;
-
           items.push({
             uv: entry, pu0: x / cols, pu1: (x + span) / cols, pv1: 1 - y / rows, pv0: 1 - (y + 1) / rows,
             tx, ty, fz, bz, sx: tx + Math.cos(ang) * rad, sy: ty + Math.sin(ang) * rad, sz: (Math.random() - 0.5) * 260,
@@ -942,12 +866,9 @@
         }
       }
 
-      count = items.length;
-      phraseIds = new Uint16Array(count);
+      count = items.length; phraseIds = new Uint16Array(count);
       buf = { start: new Float32Array(count * 3), front: new Float32Array(count * 3), back: new Float32Array(count * 3), scale: new Float32Array(count * 2) };
-      frontMesh = makeShell(items, false, photoTex);
-      backMesh = makeShell(items, true, photoTex);
-
+      frontMesh = makeShell(items, false, photoTex); backMesh = makeShell(items, true, photoTex);
       for (let i = 0; i < count; i++) {
         const it = items[i], i3 = i * 3;
         phraseIds[i] = it.uv.index;
@@ -955,13 +876,11 @@
         buf.front[i3] = it.tx; buf.front[i3 + 1] = it.ty; buf.front[i3 + 2] = it.fz;
         buf.back[i3] = it.tx; buf.back[i3 + 1] = it.ty; buf.back[i3 + 2] = it.bz;
         buf.scale[i * 2] = it.sw; buf.scale[i * 2 + 1] = it.sh;
-        tmpColor.setRGB(it.r, it.g, it.b);
-        frontMesh.setColorAt(i, tmpColor); backMesh.setColorAt(i, tmpColor);
+        tmpColor.setRGB(it.r, it.g, it.b); frontMesh.setColorAt(i, tmpColor); backMesh.setColorAt(i, tmpColor);
       }
       frontMesh.instanceColor.needsUpdate = true; backMesh.instanceColor.needsUpdate = true;
       portraitGroup.add(frontMesh, backMesh);
       applyInstanceMatrices(state.assembling ? 0 : 1);
-
       const vFov = (camera.fov * Math.PI) / 180;
       state.baseZ = clamp((ph * (IS_MOBILE ? 0.72 : 0.62)) / Math.tan(vFov / 2), 220, 1200);
       setZoom(state.zoom);
@@ -970,8 +889,7 @@
     function inspectAt(x, y) {
       if (!frontMesh || !phraseIds) return;
       const rect = ui.canvas.getBoundingClientRect();
-      ndc.x = ((x - rect.left) / rect.width) * 2 - 1;
-      ndc.y = -((y - rect.top) / rect.height) * 2 + 1;
+      ndc.x = ((x - rect.left) / rect.width) * 2 - 1; ndc.y = -((y - rect.top) / rect.height) * 2 + 1;
       raycaster.setFromCamera(ndc, camera);
       const hits = raycaster.intersectObjects([frontMesh, backMesh], false);
       if (!hits.length) { ui.tooltip.classList.add("hidden"); return; }
@@ -983,14 +901,8 @@
     }
 
     let rebuildTimer = null;
-    function scheduleRebuild() {
-      clearTimeout(rebuildTimer);
-      rebuildTimer = setTimeout(() => { if (state.img) { state.assembling = false; buildSculpture(); } }, 120);
-    }
+    function scheduleRebuild() { clearTimeout(rebuildTimer); rebuildTimer = setTimeout(() => { if (state.img) { state.assembling = false; buildSculpture(); } }, 120); }
 
-    /* -------------------------------------------------------------------
-       6. Input Handlers & UI Bindings
-       ------------------------------------------------------------------- */
     const pointers = new Map();
     let moved = false, downX = 0, downY = 0, pinchDist = null, pinchMid = null, lastTap = 0;
 
@@ -1011,7 +923,6 @@
       const prev = pointers.get(e.pointerId), cur = { x: e.clientX, y: e.clientY };
       pointers.set(e.pointerId, cur);
       const sideSign = getFacingSideSign();
-
       if (pointers.size === 2) {
         const p = [...pointers.values()], dist = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
         const midX = (p[0].x + p[1].x) * 0.5, midY = (p[0].y + p[1].y) * 0.5;
@@ -1090,6 +1001,8 @@
       setZoom(1); ui.tooltip.classList.add("hidden"); setActiveDock(ui.frontBtn);
     });
     ui.slidersBtn.addEventListener("click", () => { const collapsed = ui.sheet.classList.toggle("collapsed"); ui.slidersBtn.classList.toggle("active", !collapsed); });
+    ui.hideHudBtn.addEventListener("click", () => { ui.sheet.classList.add("collapsed"); ui.slidersBtn.classList.remove("active"); document.body.classList.add("hud-hidden"); });
+    ui.showHudBtn.addEventListener("click", () => document.body.classList.remove("hud-hidden"));
 
     ui.zoom.addEventListener("input", (e) => setZoom(+e.target.value));
     ui.clarity.addEventListener("input", (e) => { state.clarity = +e.target.value; ui.clarityVal.textContent = `${Math.round(state.clarity * 100)}%`; for (const m of [frontMesh, backMesh]) if (m) m.material.uniforms.uClarity.value = state.clarity; });
@@ -1110,12 +1023,9 @@
     ui.replayBtn.addEventListener("click", () => { if (!state.img) return; state.animStart = performance.now(); state.assembling = true; applyInstanceMatrices(0); });
     ui.exportBtn.addEventListener("click", () => {
       renderer.render(scene, camera); const link = document.createElement("a");
-      link.download = "typesculpt-3d.png"; link.href = ui.canvas.toDataURL("image/png"); link.click();
+      link.download = "peaches-3d.png"; link.href = ui.canvas.toDataURL("image/png"); link.click();
     });
 
-    /* -------------------------------------------------------------------
-       7. Effect Controller & Animation Loop
-       ------------------------------------------------------------------- */
     let prevNow = performance.now();
 
     function animate(now) {
@@ -1148,8 +1058,10 @@
       const warpAmt = clamp(state.zoomWarp + Math.min(0.9, Math.abs(zVelocity) * 0.045), 0, 1.35);
       const sideSign = getFacingSideSign();
 
+      const idleFloat = state.img ? Math.sin(now * 0.0014) * 3.2 : 0;
       let gatherGlow = 0;
       if (frontMesh && count > 0) {
+        portraitGroup.position.y = idleFloat;
         portraitGroup.rotation.x = state.cur.x; portraitGroup.rotation.y = state.cur.y;
         if (state.assembling) {
           const progress = clamp((now - state.animStart) / CONFIG.assembleMs, 0, 1);
@@ -1172,11 +1084,8 @@
       ui.warpFlash.style.opacity = String(clamp(warpAmt * 0.72 + state.rotEnergy * 0.05, 0, 0.85));
 
       const nebU = nebulaDome.material.uniforms;
-      nebU.uTime.value = now * 0.001;
-      nebU.uRotEnergy.value = state.rotEnergy;
-      nebU.uRotDir.value = state.rotDir;
-      nebU.uWarp.value = warpAmt;
-      nebU.uGather.value = gatherGlow;
+      nebU.uTime.value = now * 0.001; nebU.uRotEnergy.value = state.rotEnergy; nebU.uRotDir.value = state.rotDir;
+      nebU.uWarp.value = warpAmt; nebU.uGather.value = gatherGlow;
 
       starfield.material.uniforms.uTime.value = now * 0.001;
       starfield.material.uniforms.uWarp.value = warpAmt;
@@ -1195,7 +1104,6 @@
       if (frontMesh && count > 0) {
         const reveal = clamp((state.zoom - 2.2) / 14.0, 0, 1);
         const isBack = sideSign < 0;
-
         for (const [mesh, baseOp, isBackShell] of [[frontMesh, isBack ? 0.36 : 1.0, false], [backMesh, isBack ? 0.96 : 0.42, true]]) {
           mesh.material.uniforms.uOpacity.value = baseOp;
           mesh.material.depthWrite = isBackShell ? isBack : !isBack;
