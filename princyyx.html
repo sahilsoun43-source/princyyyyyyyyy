@@ -5,22 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <title>TypeSculpt 3D — Mobile Studio</title>
+  <title>TypeSculpt 3D</title>
   <style>
     :root {
       --bg: #020308;
-      --panel: rgba(10, 14, 24, 0.80);
-      --panel-hover: rgba(255, 255, 255, 0.10);
-      --border: rgba(255, 255, 255, 0.11);
-      --border-strong: rgba(56, 189, 248, 0.48);
+      --panel: rgba(12, 17, 29, 0.84);
+      --border: rgba(255, 255, 255, 0.14);
+      --border-strong: rgba(56, 189, 248, 0.55);
       --text: #f8fafc;
       --text-soft: #cbd5e1;
       --text-muted: #94a3b8;
       --accent: #38bdf8;
       --accent-glow: rgba(56, 189, 248, 0.22);
-      --radius-lg: 18px;
-      --radius-md: 12px;
-      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", sans-serif;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
@@ -40,11 +37,10 @@
       overflow: hidden;
       overscroll-behavior: none;
       background:
-        radial-gradient(circle at 50% 45%, rgba(14, 22, 42, 0.45) 0%, rgba(2, 3, 8, 1) 68%),
+        radial-gradient(circle at 50% 42%, rgba(16, 26, 52, 0.5) 0%, rgba(2, 3, 8, 1) 70%),
         var(--bg);
       color: var(--text);
       font-family: var(--font);
-      -webkit-font-smoothing: antialiased;
       user-select: none;
       touch-action: none;
     }
@@ -56,129 +52,118 @@
       height: 100%;
       display: block;
       touch-action: none;
-      cursor: grab;
-    }
-    #glCanvas:active { cursor: grabbing; }
-
-    .vignette {
-      position: fixed;
-      inset: 0;
-      z-index: 2;
-      pointer-events: none;
-      background: radial-gradient(ellipse at center, transparent 58%, rgba(0, 0, 0, 0.6) 100%);
     }
 
-    /* Top Bar */
+    /* Simple Top Bar */
     .topbar {
       position: fixed;
       top: calc(12px + var(--safe-top));
-      left: 12px;
-      right: 12px;
+      left: 14px;
+      right: 14px;
       z-index: 12;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
       pointer-events: none;
     }
 
-    .brand {
+    .pill-group {
       pointer-events: auto;
       display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 8px 13px;
+      gap: 6px;
+      padding: 5px;
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 999px;
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
-    }
-
-    .brand__dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 12px var(--accent);
-    }
-
-    .brand__title { font-size: 0.82rem; font-weight: 600; letter-spacing: 0.01em; white-space: nowrap; }
-
-    .top-actions {
-      pointer-events: auto;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      padding: 4px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
     }
 
     .btn {
       appearance: none;
       border: 1px solid transparent;
       background: transparent;
-      color: var(--text-soft);
+      color: var(--text);
       font-family: inherit;
-      font-size: 0.78rem;
-      font-weight: 500;
-      min-height: 36px;
-      padding: 6px 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      min-height: 42px;
+      padding: 0 16px;
       border-radius: 999px;
       cursor: pointer;
-      transition: all 0.16s ease;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 6px;
       white-space: nowrap;
+      transition: transform 0.12s ease, background 0.15s ease;
     }
-    .btn:active { transform: scale(0.96); }
+    .btn:active { transform: scale(0.95); }
+    .btn.primary {
+      background: #f8fafc;
+      color: #020617;
+    }
     .btn.active {
       background: var(--accent-glow);
       border-color: var(--border-strong);
       color: var(--accent);
     }
-    .btn.primary {
-      background: #f8fafc;
-      color: #020617;
-      font-weight: 600;
+    .btn.subtle {
+      color: var(--text-soft);
+      font-weight: 500;
     }
 
-    /* Language Inspector Card */
+    /* Quick Gesture Tip Banner */
+    .tip-pill {
+      position: fixed;
+      top: calc(70px + var(--safe-top));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(12, 17, 29, 0.78);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      white-space: nowrap;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+    .tip-pill.hidden { opacity: 0; }
+
+    /* Tap-to-Inspect Language Card */
     .lang-card {
       position: fixed;
-      top: calc(64px + var(--safe-top));
-      left: 12px;
-      right: 12px;
-      margin: 0 auto;
+      top: calc(68px + var(--safe-top));
+      left: 14px;
+      right: 14px;
       max-width: 340px;
-      z-index: 13;
-      padding: 13px 16px;
-      background: rgba(10, 14, 24, 0.92);
+      margin: 0 auto;
+      z-index: 15;
+      padding: 16px 18px;
+      background: rgba(12, 17, 29, 0.94);
       border: 1px solid var(--border-strong);
-      border-radius: var(--radius-lg);
+      border-radius: 20px;
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.78), 0 0 24px rgba(56, 189, 248, 0.14);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 26px rgba(56, 189, 248, 0.16);
       transition: opacity 0.18s ease, transform 0.18s ease;
     }
-    .lang-card.hidden { opacity: 0; transform: translateY(-8px); pointer-events: none; }
+    .lang-card.hidden { opacity: 0; transform: translateY(-10px); pointer-events: none; }
     .lang-card__top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
     .lang-card__lang {
-      font-size: 0.72rem;
+      font-size: 0.76rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -189,277 +174,223 @@
       border: 1px solid var(--border);
       background: rgba(255, 255, 255, 0.08);
       color: var(--text);
-      font-size: 0.72rem;
-      padding: 4px 10px;
-      border-radius: 999px;
+      font-size: 0.85rem;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
       cursor: pointer;
     }
     .lang-card__phrase {
-      font-size: 1.08rem;
-      font-weight: 600;
+      font-size: 1.25rem;
+      font-weight: 700;
       color: var(--text);
       margin-bottom: 4px;
       word-break: break-word;
     }
     .lang-card__meta {
       font-family: var(--mono);
-      font-size: 0.68rem;
+      font-size: 0.72rem;
       color: var(--text-muted);
     }
 
-    /* Empty State Drop Card */
+    /* Welcome / Empty State */
     .empty-state {
       position: fixed;
       inset: 0;
-      z-index: 8;
+      z-index: 9;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
       pointer-events: none;
-      transition: opacity 0.3s ease, transform 0.3s ease;
+      transition: opacity 0.3s ease;
     }
-    .empty-state.hidden { opacity: 0; transform: scale(0.97); pointer-events: none; }
+    .empty-state.hidden { opacity: 0; pointer-events: none; }
 
     .drop-card {
       pointer-events: auto;
-      width: min(100%, 380px);
-      padding: 32px 24px;
+      width: min(100%, 360px);
+      padding: 36px 26px;
       text-align: center;
-      background: rgba(10, 14, 24, 0.86);
+      background: rgba(12, 17, 29, 0.88);
       border: 1px solid var(--border);
-      border-radius: 24px;
+      border-radius: 28px;
       backdrop-filter: blur(24px);
       -webkit-backdrop-filter: blur(24px);
-      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.82);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.85);
     }
     .drop-icon {
-      width: 52px;
-      height: 52px;
-      margin: 0 auto 16px;
-      border-radius: 16px;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.3);
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 18px;
+      border-radius: 18px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.32);
       display: flex;
       align-items: center;
       justify-content: center;
       color: var(--accent);
-      font-size: 1.5rem;
+      font-size: 1.65rem;
     }
-    .drop-card h2 { font-size: 1.18rem; font-weight: 600; margin-bottom: 8px; }
-    .drop-card p { font-size: 0.86rem; color: var(--text-muted); line-height: 1.55; margin-bottom: 22px; }
+    .drop-card h2 { font-size: 1.32rem; font-weight: 700; margin-bottom: 10px; }
+    .drop-card p { font-size: 0.92rem; color: var(--text-muted); line-height: 1.55; margin-bottom: 24px; }
 
-    /* Controls Drawer (Bottom sheet on mobile, side panel on desktop) */
-    .inspector {
+    /* Bottom Sheet Settings Drawer */
+    .sheet {
       position: fixed;
-      top: 72px;
-      right: 16px;
+      left: 12px;
+      right: 12px;
+      bottom: calc(78px + var(--safe-bottom));
+      max-width: 420px;
+      margin: 0 auto;
       z-index: 14;
-      width: 280px;
-      max-height: calc(100dvh - 150px);
+      max-height: 52dvh;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       touch-action: pan-y;
-      padding: 18px;
-      background: rgba(10, 14, 24, 0.92);
+      padding: 20px;
+      background: rgba(12, 17, 29, 0.94);
       border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
+      border-radius: 24px;
       backdrop-filter: blur(24px);
       -webkit-backdrop-filter: blur(24px);
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.78);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
     }
-    .inspector.collapsed {
-      transform: translateX(calc(100% + 28px));
+    .sheet.collapsed {
+      transform: translateY(calc(100% + 90px));
       opacity: 0;
       pointer-events: none;
     }
 
-    .section-label {
-      font-size: 0.66rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin: 16px 0 10px;
-    }
-    .section-label:first-child { margin-top: 0; }
-
-    .control { margin-bottom: 14px; }
+    .control { margin-bottom: 18px; }
     .control__row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.82rem;
+      font-size: 0.9rem;
       color: var(--text-soft);
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
     .control__val {
       font-family: var(--mono);
-      font-size: 0.76rem;
+      font-size: 0.82rem;
       color: var(--accent);
       font-weight: 600;
     }
-
     input[type="range"] {
       width: 100%;
-      height: 6px;
+      height: 8px;
       appearance: none;
-      background: rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.2);
       border-radius: 999px;
       outline: none;
     }
     input[type="range"]::-webkit-slider-thumb {
       appearance: none;
-      width: 20px;
-      height: 20px;
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
       background: #f8fafc;
-      border: 2.5px solid var(--accent);
+      border: 3px solid var(--accent);
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
     }
 
-    .chip-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .chip-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 6px;
+    }
     .chip {
       appearance: none;
-      min-height: 40px;
-      padding: 8px 10px;
+      min-height: 44px;
       font-family: inherit;
-      font-size: 0.78rem;
-      font-weight: 500;
+      font-size: 0.86rem;
+      font-weight: 600;
       color: var(--text-soft);
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(255, 255, 255, 0.06);
       border: 1px solid var(--border);
-      border-radius: var(--radius-md);
+      border-radius: 14px;
       cursor: pointer;
     }
-    .chip.active { background: var(--accent-glow); border-color: var(--border-strong); color: var(--accent); }
-
-    .langs-box {
-      margin-top: 8px;
-      padding: 10px;
-      max-height: 92px;
-      overflow-y: auto;
-      font-size: 0.72rem;
-      line-height: 1.55;
-      color: var(--text-muted);
-      background: rgba(0, 0, 0, 0.45);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
+    .chip.active {
+      background: var(--accent-glow);
+      border-color: var(--border-strong);
+      color: var(--accent);
     }
 
-    /* Bottom Dock */
+    /* Simple 4-Button Bottom Dock */
     .dock {
       position: fixed;
-      bottom: calc(12px + var(--safe-bottom));
+      bottom: calc(14px + var(--safe-bottom));
       left: 50%;
       transform: translateX(-50%);
       z-index: 12;
-      max-width: calc(100vw - 20px);
-      overflow-x: auto;
-      scrollbar-width: none;
       display: flex;
       align-items: center;
-      gap: 2px;
-      padding: 5px 7px;
+      gap: 4px;
+      padding: 6px;
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 999px;
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
-      box-shadow: 0 16px 44px rgba(0, 0, 0, 0.78);
+      box-shadow: 0 16px 44px rgba(0, 0, 0, 0.8);
     }
-    .dock::-webkit-scrollbar { display: none; }
 
-    .dock .sep {
+    .sr-only {
+      position: absolute;
       width: 1px;
-      height: 18px;
-      background: var(--border);
-      margin: 0 3px;
-      flex-shrink: 0;
-    }
-
-    .hud-stat {
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      padding: 0 6px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
       white-space: nowrap;
-    }
-    .hud-stat strong { color: var(--text); font-weight: 600; }
-
-    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
-
-    /* Mobile bottom sheet layout */
-    @media (max-width: 720px) {
-      .hide-sm { display: none; }
-      .brand__title { font-size: 0.78rem; }
-      .btn { padding: 6px 10px; font-size: 0.74rem; }
-      .inspector {
-        top: auto;
-        left: 10px;
-        right: 10px;
-        bottom: calc(68px + var(--safe-bottom));
-        width: auto;
-        max-height: 52dvh;
-        border-radius: 22px;
-      }
-      .inspector.collapsed {
-        transform: translateY(calc(100% + 90px));
-        opacity: 0;
-        pointer-events: none;
-      }
-      .dock .btn { min-height: 38px; padding: 6px 11px; }
     }
   </style>
 </head>
 <body>
   <canvas id="glCanvas" aria-label="Interactive 3D typographic portrait"></canvas>
-  <div class="vignette" aria-hidden="true"></div>
 
   <header class="topbar">
-    <div class="brand">
-      <span class="brand__dot" aria-hidden="true"></span>
-      <span class="brand__title">TypeSculpt 3D</span>
+    <div class="pill-group">
+      <label class="btn primary" for="fileInput">+ Photo</label>
+      <input class="sr-only" id="fileInput" type="file" accept="image/*" />
     </div>
 
-    <div class="top-actions">
-      <label class="btn primary" for="fileInput">Photo</label>
-      <input class="sr-only" id="fileInput" type="file" accept="image/*" />
-      <button type="button" class="btn hide-sm" id="exportBtn">PNG</button>
-      <button type="button" class="btn" id="toggleInspectorBtn">Controls</button>
+    <div class="pill-group">
+      <button type="button" class="btn subtle" id="toggleSheetBtn">Sliders</button>
     </div>
   </header>
+
+  <div class="tip-pill hidden" id="tipPill">Swipe to spin &bull; Pinch to zoom &bull; Tap a word</div>
 
   <section class="lang-card hidden" id="langCard" aria-live="polite">
     <div class="lang-card__top">
       <span class="lang-card__lang" id="langCardLang">English</span>
-      <button type="button" class="lang-card__close" id="langCardClose">Close</button>
+      <button type="button" class="lang-card__close" id="langCardClose" aria-label="Close">&times;</button>
     </div>
     <div class="lang-card__phrase" id="langCardPhrase">I love you</div>
-    <div class="lang-card__meta" id="langCardMeta">#1 of 30 &bull; FRONT</div>
+    <div class="lang-card__meta" id="langCardMeta">#1 of 30</div>
   </section>
 
   <div class="empty-state" id="emptyState">
     <div class="drop-card">
       <div class="drop-icon" aria-hidden="true">&#10022;</div>
-      <h2>Pick a Portrait to Start</h2>
+      <h2>Pick a Photo</h2>
       <p>
-        Weaves any photo into a 3D sculpture of &ldquo;I love you&rdquo; in 30 languages.
-        Swipe 360&deg; &bull; Pinch to zoom &bull; Tap any word to see its language.
+        Turns your photo into a 3D sculpture made of &ldquo;I love you&rdquo; in 30 languages.
       </p>
-      <label class="btn primary" for="fileInput" style="padding: 12px 26px; font-size: 0.9rem; min-height: 44px;">
-        Choose Photo
+      <label class="btn primary" for="fileInput" style="width: 100%; min-height: 50px; font-size: 1rem;">
+        Choose from Gallery
       </label>
     </div>
   </div>
 
-  <aside class="inspector collapsed" id="inspector" aria-label="Studio controls">
-    <div class="section-label">Portrait</div>
-
+  <aside class="sheet collapsed" id="sheet" aria-label="Settings">
     <div class="control">
       <div class="control__row">
-        <label for="fidelitySlider">Photo Fidelity</label>
+        <label for="fidelitySlider">Photo Clarity</label>
         <span class="control__val" id="fidelityVal">92%</span>
       </div>
       <input id="fidelitySlider" type="range" min="0" max="1" value="0.92" step="0.02" />
@@ -467,15 +398,7 @@
 
     <div class="control">
       <div class="control__row">
-        <label for="bgDimSlider">Background Dim</label>
-        <span class="control__val" id="bgDimVal">72%</span>
-      </div>
-      <input id="bgDimSlider" type="range" min="0" max="1" value="0.72" step="0.02" />
-    </div>
-
-    <div class="control">
-      <div class="control__row">
-        <label for="brightnessSlider">Exposure</label>
+        <label for="brightnessSlider">Brightness</label>
         <span class="control__val" id="brightnessVal">1.08</span>
       </div>
       <input id="brightnessSlider" type="range" min="0.7" max="2.0" value="1.08" step="0.02" />
@@ -483,71 +406,33 @@
 
     <div class="control">
       <div class="control__row">
-        <label for="contrast">Contrast</label>
-        <span class="control__val" id="contrastVal">1.05</span>
+        <label for="shellDepth">3D Depth</label>
+        <span class="control__val" id="depthVal">22</span>
       </div>
-      <input id="contrast" type="range" min="0.8" max="1.9" value="1.05" step="0.05" />
+      <input id="shellDepth" type="range" min="4" max="100" value="22" step="2" />
     </div>
-
-    <div class="section-label">3D Shape</div>
 
     <div class="control">
       <div class="control__row">
-        <label for="gridCols">Phrase Density</label>
+        <label for="gridCols">Word Detail</label>
         <span class="control__val" id="colsVal">136</span>
       </div>
-      <input id="gridCols" type="range" min="96" max="220" value="136" step="4" />
-    </div>
-
-    <div class="control">
-      <div class="control__row">
-        <label for="shellDepth">Relief Depth</label>
-        <span class="control__val" id="depthVal">18</span>
-      </div>
-      <input id="shellDepth" type="range" min="4" max="110" value="18" step="2" />
-    </div>
-
-    <div class="control">
-      <div class="control__row">
-        <label for="curvatureSlider">Dome Curve</label>
-        <span class="control__val" id="curvatureVal">24%</span>
-      </div>
-      <input id="curvatureSlider" type="range" min="0" max="1" value="0.24" step="0.04" />
-    </div>
-
-    <div class="control">
-      <div class="control__row">
-        <label for="starDensitySlider">Star Shine</label>
-        <span class="control__val" id="starDensityVal">110%</span>
-      </div>
-      <input id="starDensitySlider" type="range" min="0" max="2.2" value="1.10" step="0.05" />
+      <input id="gridCols" type="range" min="92" max="210" value="136" step="4" />
     </div>
 
     <div class="chip-grid">
-      <button type="button" class="chip active" id="inspectClickBtn">Tap Inspect</button>
-      <button type="button" class="chip active" id="starsBtn">Stars</button>
-      <button type="button" class="chip active" id="backShellBtn">Back Shell</button>
-      <button type="button" class="chip" id="auraBtn">Glow Blend</button>
-      <button type="button" class="chip" id="exportMobileBtn">Save PNG</button>
-      <button type="button" class="chip" id="resetBtn">Reset</button>
+      <button type="button" class="chip active" id="starsBtn">Stars On</button>
+      <button type="button" class="chip" id="auraBtn">Glow Mode</button>
+      <button type="button" class="chip" id="exportBtn">Save Image</button>
+      <button type="button" class="chip" id="replayBtn">Replay Intro</button>
     </div>
-
-    <div class="section-label">30 Languages</div>
-    <div class="langs-box" id="langStrip"></div>
   </aside>
 
-  <nav class="dock" aria-label="Viewport actions">
-    <button type="button" class="btn" id="zoomOutBtn" aria-label="Zoom Out">&minus;</button>
-    <span class="hud-stat"><strong id="hudZoom">100%</strong></span>
-    <button type="button" class="btn" id="zoomInBtn" aria-label="Zoom In">+</button>
-    <span class="sep"></span>
-    <button type="button" class="btn" id="frontViewBtn">Front</button>
-    <button type="button" class="btn" id="backViewBtn">Back</button>
-    <button type="button" class="btn" id="orbitBtn">Orbit</button>
-    <button type="button" class="btn" id="replayBtn">Replay</button>
-    <span class="sep hide-sm"></span>
-    <span class="hud-stat hide-sm">YAW <strong id="hudYaw">0°</strong></span>
-    <span class="hud-stat hide-sm">PITCH <strong id="hudPitch">0°</strong></span>
+  <nav class="dock" aria-label="Quick controls">
+    <button type="button" class="btn subtle" id="frontViewBtn">Front</button>
+    <button type="button" class="btn subtle" id="backViewBtn">Back</button>
+    <button type="button" class="btn subtle" id="orbitBtn">Spin</button>
+    <button type="button" class="btn subtle" id="resetViewBtn">Reset</button>
   </nav>
 
   <script type="module">
@@ -559,29 +444,26 @@
       dprCap: isMobile ? 1.5 : 1.75,
       fov: 42,
       planeWidth: 280,
-      assembleMs: 850,
-      zoomMin: 0.35,
+      assembleMs: 800,
+      zoomMin: 0.4,
       zoomMax: 4.5,
       distMin: 85,
-      distMax: 1650,
+      distMax: 1600,
       wheelSensitivity: 0.0022,
       orbitSpeed: 0.0065,
-      dragSensitivity: isMobile ? 0.014 : 0.012,
-      starCount: isMobile ? 750 : 1250,
+      dragSensitivity: 0.013,
+      starCount: isMobile ? 700 : 1200,
       defaults: Object.freeze({
         fidelity: 0.92,
         bgDim: 0.72,
         curvature: 0.24,
         starGain: 1.10,
         starsOn: true,
-        clickInspect: true,
         brightness: 1.08,
         gridCols: isMobile ? 136 : 196,
-        shellDepth: 18,
+        shellDepth: 22,
         contrast: 1.05,
-        waveAmp: 0.02,
         zoom: 1.0,
-        backShell: true,
         glowBlend: false,
         autoOrbit: false
       })
@@ -615,8 +497,7 @@
           #else
             vColor = vec3(1.0);
           #endif
-          vec4 mvPosition = modelViewMatrix * instanceMatrix * vec4(position, 1.0);
-          gl_Position = projectionMatrix * mvPosition;
+          gl_Position = projectionMatrix * modelViewMatrix * instanceMatrix * vec4(position, 1.0);
         }
       `,
       fragment: `
@@ -628,11 +509,9 @@
         varying vec2 vUv;
         varying vec3 vColor;
         varying float vFocus;
-
         vec3 toneMap(vec3 c) {
           return (c * (2.51 * c + 0.03)) / (c * (2.43 * c + 0.59) + 0.14);
         }
-
         void main() {
           vec4 tex = texture2D(uAtlas, vUv);
           float phrase = smoothstep(0.10, 0.72, tex.a);
@@ -655,10 +534,9 @@
         void main() {
           vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
           float dist = max(1.0, -mvPosition.z);
-          float wave = 0.5 + 0.5 * sin(uTime * 2.4 + aPhase);
-          vTwinkle = 0.42 + 0.88 * pow(wave, 1.8);
+          vTwinkle = 0.45 + 0.85 * pow(0.5 + 0.5 * sin(uTime * 2.2 + aPhase), 1.8);
           vTint = aTint;
-          gl_PointSize = clamp((aSize * uPixelRatio * 340.0) / dist, 1.4, 9.5);
+          gl_PointSize = clamp((aSize * uPixelRatio * 340.0) / dist, 1.4, 9.0);
           gl_Position = projectionMatrix * mvPosition;
         }
       `,
@@ -670,12 +548,9 @@
           vec2 c = gl_PointCoord * 2.0 - 1.0;
           float r2 = dot(c, c);
           if (r2 > 1.0) discard;
-          float halo = exp(-r2 * 3.4) * 0.42;
-          float core = exp(-r2 * 11.0);
-          float shine = (halo + core) * vTwinkle * uGain;
+          float shine = (exp(-r2 * 3.4) * 0.42 + exp(-r2 * 11.0)) * vTwinkle * uGain;
           if (shine < 0.02) discard;
-          vec3 col = vTint * (1.05 + 0.65 * vTwinkle) * min(shine, 1.7);
-          gl_FragColor = vec4(col, clamp(shine, 0.0, 1.0));
+          gl_FragColor = vec4(vTint * (1.05 + 0.6 * vTwinkle) * min(shine, 1.65), clamp(shine, 0.0, 1.0));
         }
       `
     });
@@ -685,11 +560,8 @@
     const easeOutQuint = (t) => 1 - Math.pow(1 - t, 5);
 
     function createPhraseAtlas(phrases) {
-      const cols = 2;
-      const cellW = 540;
-      const cellH = 72;
+      const cols = 2, cellW = 540, cellH = 72;
       const rows = Math.ceil(phrases.length / cols);
-
       const canvas = document.createElement("canvas");
       canvas.width = cols * cellW;
       canvas.height = rows * cellH;
@@ -699,8 +571,7 @@
       ctx.textBaseline = "middle";
 
       const entries = phrases.map(([lang, phrase], i) => {
-        const gx = i % cols;
-        const gy = Math.floor(i / cols);
+        const gx = i % cols, gy = Math.floor(i / cols);
         let fontSize = 42;
         ctx.font = `900 ${fontSize}px ui-monospace, Consolas, monospace`;
         const measured = ctx.measureText(phrase).width;
@@ -709,88 +580,62 @@
           ctx.font = `900 ${fontSize}px ui-monospace, Consolas, monospace`;
         }
         ctx.fillText(phrase, gx * cellW + cellW / 2, gy * cellH + cellH / 2 + 1);
-        const finalWidth = Math.min(cellW - 20, ctx.measureText(phrase).width);
+        const w = Math.min(cellW - 20, ctx.measureText(phrase).width);
         return {
-          index: i,
-          lang,
-          phrase,
-          u0: gx / cols,
-          v0: 1 - (gy + 1) / rows,
-          u1: (gx + 1) / cols,
-          v1: 1 - gy / rows,
-          spanCols: clamp(Math.round((finalWidth / cellH) * 1.15), 2, 7)
+          index: i, lang, phrase,
+          u0: gx / cols, v0: 1 - (gy + 1) / rows,
+          u1: (gx + 1) / cols, v1: 1 - gy / rows,
+          spanCols: clamp(Math.round((w / cellH) * 1.15), 2, 7)
         };
       });
 
       const tex = new THREE.CanvasTexture(canvas);
       tex.colorSpace = THREE.SRGBColorSpace;
-      tex.generateMipmaps = true;
       tex.minFilter = THREE.LinearMipmapLinearFilter;
       tex.magFilter = THREE.LinearFilter;
-      tex.needsUpdate = true;
       return { tex, entries };
     }
 
     const ui = {
       canvas: $("glCanvas"),
       emptyState: $("emptyState"),
-      inspector: $("inspector"),
+      tipPill: $("tipPill"),
+      sheet: $("sheet"),
+      toggleSheetBtn: $("toggleSheetBtn"),
       langCard: $("langCard"),
       langCardLang: $("langCardLang"),
       langCardPhrase: $("langCardPhrase"),
       langCardMeta: $("langCardMeta"),
       langCardClose: $("langCardClose"),
       fileInput: $("fileInput"),
-      exportBtn: $("exportBtn"),
-      exportMobileBtn: $("exportMobileBtn"),
-      langStrip: $("langStrip"),
       fidelitySlider: $("fidelitySlider"),
       fidelityVal: $("fidelityVal"),
-      bgDimSlider: $("bgDimSlider"),
-      bgDimVal: $("bgDimVal"),
-      curvatureSlider: $("curvatureSlider"),
-      curvatureVal: $("curvatureVal"),
-      starDensitySlider: $("starDensitySlider"),
-      starDensityVal: $("starDensityVal"),
       brightnessSlider: $("brightnessSlider"),
       brightnessVal: $("brightnessVal"),
-      gridCols: $("gridCols"),
-      colsVal: $("colsVal"),
       shellDepth: $("shellDepth"),
       depthVal: $("depthVal"),
-      contrast: $("contrast"),
-      contrastVal: $("contrastVal"),
-      inspectClickBtn: $("inspectClickBtn"),
+      gridCols: $("gridCols"),
+      colsVal: $("colsVal"),
       starsBtn: $("starsBtn"),
-      backShellBtn: $("backShellBtn"),
       auraBtn: $("auraBtn"),
+      exportBtn: $("exportBtn"),
       replayBtn: $("replayBtn"),
-      resetBtn: $("resetBtn"),
-      zoomInBtn: $("zoomInBtn"),
-      zoomOutBtn: $("zoomOutBtn"),
       frontViewBtn: $("frontViewBtn"),
       backViewBtn: $("backViewBtn"),
       orbitBtn: $("orbitBtn"),
-      toggleInspectorBtn: $("toggleInspectorBtn"),
-      hudZoom: $("hudZoom"),
-      hudYaw: $("hudYaw"),
-      hudPitch: $("hudPitch")
+      resetViewBtn: $("resetViewBtn")
     };
 
-    ui.langStrip.textContent = PHRASES_30.map(([lang, phrase], i) => `${i + 1}. ${lang}: ${phrase}`).join("  •  ");
     const atlas = createPhraseAtlas(PHRASES_30);
-
     const renderer = new THREE.WebGLRenderer({
       canvas: ui.canvas,
       antialias: false,
-      alpha: false,
       preserveDrawingBuffer: true,
       powerPreference: "high-performance"
     });
     renderer.setClearColor(0x020308, 1);
     const pixelRatio = Math.min(window.devicePixelRatio || 1, CONFIG.dprCap);
     renderer.setPixelRatio(pixelRatio);
-    atlas.tex.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(CONFIG.fov, window.innerWidth / window.innerHeight, 0.1, 3400);
@@ -810,12 +655,7 @@
       animStart: 0
     };
 
-    let frontInstanced = null;
-    let backInstanced = null;
-    let instancePhraseIds = null;
-    let instanceCount = 0;
-    let buffers = null;
-
+    let frontInstanced = null, backInstanced = null, instancePhraseIds = null, instanceCount = 0, buffers = null;
     const raycaster = new THREE.Raycaster();
     const pointerNdc = new THREE.Vector2();
     const dummy = new THREE.Object3D();
@@ -823,46 +663,33 @@
 
     function createStarfield() {
       const n = CONFIG.starCount;
-      const pos = new Float32Array(n * 3);
-      const sizes = new Float32Array(n);
-      const phases = new Float32Array(n);
-      const tints = new Float32Array(n * 3);
-      const palette = [
-        new THREE.Color(0xffffff),
-        new THREE.Color(0xbae6fd),
-        new THREE.Color(0xe0e7ff),
-        new THREE.Color(0xfef08a)
-      ];
-
+      const pos = new Float32Array(n * 3), sizes = new Float32Array(n), phases = new Float32Array(n), tints = new Float32Array(n * 3);
+      const palette = [new THREE.Color(0xffffff), new THREE.Color(0xbae6fd), new THREE.Color(0xe0e7ff), new THREE.Color(0xfef08a)];
       for (let i = 0; i < n; i++) {
         const theta = Math.random() * Math.PI * 2;
         const phi = Math.acos(2 * Math.random() - 1);
-        const radius = 280 + Math.pow(Math.random(), 0.72) * 1020;
-        pos[i * 3] = radius * Math.sin(phi) * Math.cos(theta);
-        pos[i * 3 + 1] = radius * Math.sin(phi) * Math.sin(theta);
-        pos[i * 3 + 2] = radius * Math.cos(phi);
+        const r = 280 + Math.pow(Math.random(), 0.72) * 1020;
+        pos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+        pos[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+        pos[i * 3 + 2] = r * Math.cos(phi);
         sizes[i] = 0.9 + Math.pow(Math.random(), 2.2) * 3.0;
         phases[i] = Math.random() * Math.PI * 2;
         const c = palette[i % palette.length];
         tints[i * 3] = c.r; tints[i * 3 + 1] = c.g; tints[i * 3 + 2] = c.b;
       }
-
       const geo = new THREE.BufferGeometry();
       geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
       geo.setAttribute("aSize", new THREE.BufferAttribute(sizes, 1));
       geo.setAttribute("aPhase", new THREE.BufferAttribute(phases, 1));
       geo.setAttribute("aTint", new THREE.BufferAttribute(tints, 3));
-
-      const mat = new THREE.ShaderMaterial({
+      return new THREE.Points(geo, new THREE.ShaderMaterial({
         uniforms: { uTime: { value: 0 }, uGain: { value: state.starGain }, uPixelRatio: { value: pixelRatio } },
         vertexShader: SHADERS.starVertex,
         fragmentShader: SHADERS.starFragment,
         transparent: true,
         depthWrite: false,
         blending: THREE.AdditiveBlending
-      });
-
-      return new THREE.Points(geo, mat);
+      }));
     }
 
     const starfield = createStarfield();
@@ -877,21 +704,19 @@
     function computeBaseFitZ() {
       if (!state.sourceImg) return 480;
       const aspect = state.sourceImg.height / state.sourceImg.width;
-      const planeW = CONFIG.planeWidth;
-      const planeH = planeW * aspect;
+      const planeW = CONFIG.planeWidth, planeH = planeW * aspect;
       const vFov = (camera.fov * Math.PI) / 180;
       const hFov = 2 * Math.atan(Math.tan(vFov / 2) * camera.aspect);
       const pad = isMobile ? 0.68 : 0.60;
       return clamp(Math.max((planeH * pad) / Math.tan(vFov / 2), (planeW * pad) / Math.tan(hFov / 2)), 210, 1300);
     }
 
-    function setZoom(multiplier) {
-      state.zoom = clamp(multiplier, CONFIG.zoomMin, CONFIG.zoomMax);
+    function setZoom(mult) {
+      state.zoom = clamp(mult, CONFIG.zoomMin, CONFIG.zoomMax);
       state.target.z = clamp(state.baseFitZ / state.zoom, CONFIG.distMin, CONFIG.distMax);
-      ui.hudZoom.textContent = `${Math.round(state.zoom * 100)}%`;
     }
 
-    function setCameraYawPitch(y, x) {
+    function setView(y, x) {
       state.autoOrbit = false;
       ui.orbitBtn.classList.remove("active");
       state.target.y = y;
@@ -899,34 +724,28 @@
     }
 
     function disposeInstanced() {
-      for (const mesh of [frontInstanced, backInstanced]) {
-        if (!mesh) continue;
-        sculptureGroup.remove(mesh);
-        mesh.geometry.dispose();
-        mesh.material.dispose();
+      for (const m of [frontInstanced, backInstanced]) {
+        if (!m) continue;
+        sculptureGroup.remove(m);
+        m.geometry.dispose();
+        m.material.dispose();
       }
-      frontInstanced = null;
-      backInstanced = null;
-      instancePhraseIds = null;
+      frontInstanced = backInstanced = instancePhraseIds = buffers = null;
       instanceCount = 0;
-      buffers = null;
     }
 
-    function createInstancedShell(items, isBack) {
+    function createShell(items, isBack) {
       const n = items.length;
-      const instUv = new Float32Array(n * 4);
-      const instFocus = new Float32Array(n);
+      const instUv = new Float32Array(n * 4), instFocus = new Float32Array(n);
       for (let i = 0; i < n; i++) {
         const { u0, v0, u1, v1 } = items[i].uv;
         instUv[i * 4] = u0; instUv[i * 4 + 1] = v0; instUv[i * 4 + 2] = u1; instUv[i * 4 + 3] = v1;
         instFocus[i] = items[i].focus;
       }
-
       const geo = new THREE.PlaneGeometry(1, 1);
       geo.setAttribute("aUvRect", new THREE.InstancedBufferAttribute(instUv, 4));
       geo.setAttribute("aFocus", new THREE.InstancedBufferAttribute(instFocus, 1));
-
-      const mat = new THREE.ShaderMaterial({
+      const inst = new THREE.InstancedMesh(geo, new THREE.ShaderMaterial({
         uniforms: {
           uAtlas: { value: atlas.tex },
           uOpacity: { value: isBack ? 0.24 : 1.0 },
@@ -940,9 +759,7 @@
         depthWrite: !isBack,
         side: THREE.DoubleSide,
         blending: state.glowBlend ? THREE.AdditiveBlending : THREE.NormalBlending
-      });
-
-      const inst = new THREE.InstancedMesh(geo, mat, n);
+      }), n);
       inst.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
       return inst;
     }
@@ -950,15 +767,9 @@
     function buildSculpture() {
       if (!state.sourceImg) return;
       disposeInstanced();
-
-      const img = state.sourceImg;
-      const aspect = img.height / img.width;
-      const cols = state.gridCols;
-      const rows = Math.max(60, Math.round(cols * aspect));
-
-      sampleCanvas.width = cols;
-      sampleCanvas.height = rows;
-      sampleCtx.clearRect(0, 0, cols, rows);
+      const img = state.sourceImg, aspect = img.height / img.width;
+      const cols = state.gridCols, rows = Math.max(60, Math.round(cols * aspect));
+      sampleCanvas.width = cols; sampleCanvas.height = rows;
       sampleCtx.filter = `contrast(${state.contrast}) saturate(1.08)`;
       sampleCtx.drawImage(img, 0, 0, cols, rows);
       sampleCtx.filter = "none";
@@ -967,66 +778,40 @@
       const lum = new Float32Array(cols * rows);
       for (let i = 0; i < cols * rows; i++) {
         const p = i * 4;
-        const a = data[p + 3] / 255;
-        lum[i] = ((0.299 * data[p] + 0.587 * data[p + 1] + 0.114 * data[p + 2]) / 255) * a;
+        lum[i] = ((0.299 * data[p] + 0.587 * data[p + 1] + 0.114 * data[p + 2]) / 255) * (data[p + 3] / 255);
       }
 
-      const planeW = CONFIG.planeWidth;
-      const planeH = planeW * aspect;
-      const cellW = planeW / cols;
-      const cellH = planeH / rows;
-
+      const planeW = CONFIG.planeWidth, planeH = planeW * aspect;
+      const cellW = planeW / cols, cellH = planeH / rows;
       const items = [];
-      let phraseCursor = 0;
+      let cursor = 0;
 
-      for (let y = 0; y < rows; y += 1) {
+      for (let y = 0; y < rows; y++) {
         const ny = (y / rows - 0.5) * 2;
         let x = 0;
         while (x < cols) {
-          const idx = y * cols + x;
-          if (data[idx * 4 + 3] / 255 < 0.08) { x += 1; continue; }
-
-          const entry = atlas.entries[phraseCursor++ % atlas.entries.length];
+          if (data[(y * cols + x) * 4 + 3] / 255 < 0.08) { x++; continue; }
+          const entry = atlas.entries[cursor++ % atlas.entries.length];
           const span = Math.min(entry.spanCols, cols - x);
           if (span < 1) break;
-
-          let rSum = 0, gSum = 0, bSum = 0, lSum = 0, nSample = 0;
+          let rS = 0, gS = 0, bS = 0, lS = 0;
           for (let sx = 0; sx < span; sx++) {
-            const sIdx = y * cols + (x + sx);
-            const sp = sIdx * 4;
-            rSum += data[sp]; gSum += data[sp + 1]; bSum += data[sp + 2];
-            lSum += lum[sIdx];
-            nSample++;
+            const si = y * cols + x + sx, sp = si * 4;
+            rS += data[sp]; gS += data[sp + 1]; bS += data[sp + 2]; lS += lum[si];
           }
-          const r = (rSum / nSample) / 255;
-          const g = (gSum / nSample) / 255;
-          const b = (bSum / nSample) / 255;
-          const l = lSum / nSample;
-
+          const l = lS / span;
           const nx = ((x + span * 0.5) / cols - 0.5) * 2;
-          const distSubject = Math.hypot((nx - 0.14) * 0.88, (ny - 0.16) * 0.85);
-          const focus = clamp(1.0 - distSubject * 0.92 + l * 0.25, 0.0, 1.0);
+          const focus = clamp(1.0 - Math.hypot((nx - 0.14) * 0.88, (ny - 0.16) * 0.85) * 0.92 + l * 0.25, 0, 1);
           const dome = Math.max(0, 1 - (nx * nx * 0.85 + ny * ny * 0.65)) * state.curvature * 24;
-
           const tx = ((x + span * 0.5) / cols - 0.5) * planeW;
           const ty = (0.5 - y / rows) * planeH;
-          const frontZ = (l - 0.5) * state.shellDepth + dome;
-          const backZ = -state.shellDepth * 0.72 - dome * 0.5;
-          const angle = Math.random() * Math.PI * 2;
-          const radius = 50 + Math.random() * 75;
-
+          const a = Math.random() * Math.PI * 2, rad = 45 + Math.random() * 75;
           items.push({
-            uv: entry,
-            phraseId: entry.index,
-            focus,
-            tx, ty, frontZ, backZ,
-            sx: tx + Math.cos(angle) * radius,
-            sy: ty + Math.sin(angle) * radius,
-            sz: (Math.random() - 0.5) * 100,
-            sw: cellW * span * 1.08,
-            sh: cellH * 1.28,
-            phase: x * 0.08 + y * 0.12,
-            r, g, b
+            uv: entry, phraseId: entry.index, focus,
+            tx, ty, frontZ: (l - 0.5) * state.shellDepth + dome, backZ: -state.shellDepth * 0.72 - dome * 0.5,
+            sx: tx + Math.cos(a) * rad, sy: ty + Math.sin(a) * rad, sz: (Math.random() - 0.5) * 90,
+            sw: cellW * span * 1.08, sh: cellH * 1.28,
+            r: (rS / span) / 255, g: (gS / span) / 255, b: (bS / span) / 255
           });
           x += span;
         }
@@ -1038,60 +823,45 @@
         startPos: new Float32Array(instanceCount * 3),
         targetFrontPos: new Float32Array(instanceCount * 3),
         targetBackPos: new Float32Array(instanceCount * 3),
-        scaleXY: new Float32Array(instanceCount * 2),
-        phase: new Float32Array(instanceCount)
+        scaleXY: new Float32Array(instanceCount * 2)
       };
 
-      frontInstanced = createInstancedShell(items, false);
-      if (state.backShell) backInstanced = createInstancedShell(items, true);
+      frontInstanced = createShell(items, false);
+      backInstanced = createShell(items, true);
 
       for (let i = 0; i < instanceCount; i++) {
-        const it = items[i];
+        const it = items[i], i3 = i * 3;
         instancePhraseIds[i] = it.phraseId;
-        const i3 = i * 3;
         buffers.startPos[i3] = it.sx; buffers.startPos[i3 + 1] = it.sy; buffers.startPos[i3 + 2] = it.sz;
         buffers.targetFrontPos[i3] = it.tx; buffers.targetFrontPos[i3 + 1] = it.ty; buffers.targetFrontPos[i3 + 2] = it.frontZ;
         buffers.targetBackPos[i3] = it.tx; buffers.targetBackPos[i3 + 1] = it.ty; buffers.targetBackPos[i3 + 2] = it.backZ;
         buffers.scaleXY[i * 2] = it.sw; buffers.scaleXY[i * 2 + 1] = it.sh;
-        buffers.phase[i] = it.phase;
-
         tmpColor.setRGB(it.r, it.g, it.b);
         frontInstanced.setColorAt(i, tmpColor);
-        if (backInstanced) {
-          tmpColor.setRGB(it.r * 0.85, it.g * 0.92, it.b * 1.05);
-          backInstanced.setColorAt(i, tmpColor);
-        }
+        tmpColor.setRGB(it.r * 0.85, it.g * 0.92, it.b * 1.05);
+        backInstanced.setColorAt(i, tmpColor);
       }
 
-      if (frontInstanced.instanceColor) frontInstanced.instanceColor.needsUpdate = true;
-      if (backInstanced?.instanceColor) backInstanced.instanceColor.needsUpdate = true;
-
-      sculptureGroup.add(frontInstanced);
-      if (backInstanced) sculptureGroup.add(backInstanced);
-
+      frontInstanced.instanceColor.needsUpdate = true;
+      backInstanced.instanceColor.needsUpdate = true;
+      sculptureGroup.add(frontInstanced, backInstanced);
       state.baseFitZ = computeBaseFitZ();
       setZoom(state.zoom);
     }
 
-    function inspectPhraseAtClientPoint(clientX, clientY) {
-      if (!state.clickInspect || !frontInstanced || !instancePhraseIds) return;
+    function inspectTap(x, y) {
+      if (!frontInstanced || !instancePhraseIds) return;
       const rect = ui.canvas.getBoundingClientRect();
-      pointerNdc.x = ((clientX - rect.left) / rect.width) * 2 - 1;
-      pointerNdc.y = -((clientY - rect.top) / rect.height) * 2 + 1;
-
+      pointerNdc.x = ((x - rect.left) / rect.width) * 2 - 1;
+      pointerNdc.y = -((y - rect.top) / rect.height) * 2 + 1;
       raycaster.setFromCamera(pointerNdc, camera);
-      const targets = backInstanced ? [frontInstanced, backInstanced] : [frontInstanced];
-      const hits = raycaster.intersectObjects(targets, false);
-      if (!hits.length) return;
-
-      const hit = hits[0];
-      const phraseId = instancePhraseIds[hit.instanceId] ?? 0;
-      const [lang, phrase] = PHRASES_30[phraseId] || PHRASES_30[0];
-      const side = hit.object === backInstanced ? "BACK" : "FRONT";
-
+      const hits = raycaster.intersectObjects([frontInstanced, backInstanced], false);
+      if (!hits.length) { ui.langCard.classList.add("hidden"); return; }
+      const id = instancePhraseIds[hits[0].instanceId] ?? 0;
+      const [lang, phrase] = PHRASES_30[id] || PHRASES_30[0];
       ui.langCardLang.textContent = lang;
       ui.langCardPhrase.textContent = phrase;
-      ui.langCardMeta.textContent = `#${phraseId + 1} of ${PHRASES_30.length} • ${side}`;
+      ui.langCardMeta.textContent = `#${id + 1} of 30`;
       ui.langCard.classList.remove("hidden");
     }
 
@@ -1100,14 +870,7 @@
       state.isAssembling = true;
     }
 
-    function exportPng() {
-      renderer.render(scene, camera);
-      const link = document.createElement("a");
-      link.download = "typesculpt-3d.png";
-      link.href = ui.canvas.toDataURL("image/png");
-      link.click();
-    }
-
+    let tipTimer = null;
     function loadFile(file) {
       if (!file?.type.startsWith("image/")) return;
       const reader = new FileReader();
@@ -1117,9 +880,10 @@
           state.sourceImg = img;
           ui.emptyState.classList.add("hidden");
           ui.langCard.classList.add("hidden");
-          state.target.x = 0;
-          state.target.y = 0;
-          state.zoom = CONFIG.defaults.zoom;
+          ui.tipPill.classList.remove("hidden");
+          clearTimeout(tipTimer);
+          tipTimer = setTimeout(() => ui.tipPill.classList.add("hidden"), 4200);
+          state.target.x = 0; state.target.y = 0; state.zoom = 1.0;
           buildSculpture();
           triggerAssemble();
         };
@@ -1128,69 +892,31 @@
       reader.readAsDataURL(file);
     }
 
-    function syncStarUniforms() {
-      starfield.visible = state.starsOn;
-      starfield.material.uniforms.uGain.value = state.starGain;
-    }
-
-    function syncControlsFromState() {
-      ui.fidelitySlider.value = state.fidelity;
-      ui.fidelityVal.textContent = `${Math.round(state.fidelity * 100)}%`;
-      ui.bgDimSlider.value = state.bgDim;
-      ui.bgDimVal.textContent = `${Math.round(state.bgDim * 100)}%`;
-      ui.curvatureSlider.value = state.curvature;
-      ui.curvatureVal.textContent = `${Math.round(state.curvature * 100)}%`;
-      ui.starDensitySlider.value = state.starGain;
-      ui.starDensityVal.textContent = `${Math.round(state.starGain * 100)}%`;
-      ui.brightnessSlider.value = state.brightness;
-      ui.brightnessVal.textContent = state.brightness.toFixed(2);
-      ui.gridCols.value = state.gridCols;
-      ui.colsVal.textContent = String(state.gridCols);
-      ui.shellDepth.value = state.shellDepth;
-      ui.depthVal.textContent = String(state.shellDepth);
-      ui.contrast.value = state.contrast;
-      ui.contrastVal.textContent = state.contrast.toFixed(2);
-      ui.inspectClickBtn.classList.toggle("active", state.clickInspect);
-      ui.starsBtn.classList.toggle("active", state.starsOn);
-      ui.backShellBtn.classList.toggle("active", state.backShell);
-      ui.auraBtn.classList.toggle("active", state.glowBlend);
-      ui.orbitBtn.classList.toggle("active", state.autoOrbit);
-      syncStarUniforms();
-      setZoom(state.zoom);
-    }
-
-    function updateShellUniform(key, value) {
-      for (const mesh of [frontInstanced, backInstanced]) {
-        if (mesh?.material?.uniforms?.[key]) mesh.material.uniforms[key].value = value;
+    function updateUniform(key, val) {
+      for (const m of [frontInstanced, backInstanced]) {
+        if (m?.material?.uniforms?.[key]) m.material.uniforms[key].value = val;
       }
     }
 
     function bindEvents() {
       window.addEventListener("resize", () => {
         resize();
-        if (state.sourceImg) {
-          state.baseFitZ = computeBaseFitZ();
-          setZoom(state.zoom);
-        }
+        if (state.sourceImg) { state.baseFitZ = computeBaseFitZ(); setZoom(state.zoom); }
       });
 
-      // Multi-touch pinch-to-zoom + 1-finger 360° orbit + tap-to-inspect
       const pointers = new Map();
-      let moved = false;
-      let downX = 0, downY = 0;
-      let lastPinchDist = null;
+      let moved = false, downX = 0, downY = 0, lastPinch = null, lastTap = 0;
 
       ui.canvas.addEventListener("pointerdown", (e) => {
+        ui.sheet.classList.add("collapsed");
+        ui.toggleSheetBtn.classList.remove("active");
         pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
         ui.canvas.setPointerCapture?.(e.pointerId);
-        if (pointers.size === 1) {
-          moved = false;
-          downX = e.clientX;
-          downY = e.clientY;
-        } else if (pointers.size === 2) {
+        if (pointers.size === 1) { moved = false; downX = e.clientX; downY = e.clientY; }
+        else if (pointers.size === 2) {
           moved = true;
           const pts = [...pointers.values()];
-          lastPinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+          lastPinch = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
         }
       });
 
@@ -1203,215 +929,156 @@
         if (pointers.size === 2) {
           const pts = [...pointers.values()];
           const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
-          if (lastPinchDist && dist > 0) {
-            setZoom(state.zoom * (dist / lastPinchDist));
-          }
-          lastPinchDist = dist;
+          if (lastPinch && dist > 0) setZoom(state.zoom * (dist / lastPinch));
+          lastPinch = dist;
           return;
         }
 
         if (Math.hypot(e.clientX - downX, e.clientY - downY) > 7) moved = true;
         state.autoOrbit = false;
         ui.orbitBtn.classList.remove("active");
-        const dx = cur.x - prev.x;
-        const dy = cur.y - prev.y;
         const yawSign = Math.cos(state.target.x) >= 0 ? 1 : -1;
-        state.target.y += dx * CONFIG.dragSensitivity * yawSign;
-        state.target.x += dy * CONFIG.dragSensitivity;
+        state.target.y += (cur.x - prev.x) * CONFIG.dragSensitivity * yawSign;
+        state.target.x += (cur.y - prev.y) * CONFIG.dragSensitivity;
       });
 
-      function finishPointer(e) {
+      function endPointer(e) {
         if (!pointers.has(e.pointerId)) return;
         if (pointers.size === 1 && !moved) {
-          inspectPhraseAtClientPoint(e.clientX, e.clientY);
+          const now = performance.now();
+          if (now - lastTap < 280) {
+            setView(0, 0);
+            setZoom(1.0);
+          } else {
+            inspectTap(e.clientX, e.clientY);
+          }
+          lastTap = now;
         }
         pointers.delete(e.pointerId);
-        if (pointers.size < 2) lastPinchDist = null;
+        if (pointers.size < 2) lastPinch = null;
         ui.canvas.releasePointerCapture?.(e.pointerId);
       }
 
-      ui.canvas.addEventListener("pointerup", finishPointer);
-      ui.canvas.addEventListener("pointercancel", finishPointer);
+      ui.canvas.addEventListener("pointerup", endPointer);
+      ui.canvas.addEventListener("pointercancel", endPointer);
 
       window.addEventListener("wheel", (e) => {
-        if (e.target.closest?.(".inspector")) return;
+        if (e.target.closest?.(".sheet")) return;
         e.preventDefault();
         setZoom(state.zoom * Math.exp(-clamp(e.deltaY, -160, 160) * CONFIG.wheelSensitivity));
       }, { passive: false });
 
       ui.langCardClose.addEventListener("click", () => ui.langCard.classList.add("hidden"));
-
-      ui.toggleInspectorBtn.addEventListener("click", (e) => {
-        const collapsed = ui.inspector.classList.toggle("collapsed");
-        e.currentTarget.classList.toggle("active", !collapsed);
+      ui.toggleSheetBtn.addEventListener("click", (e) => {
+        const closed = ui.sheet.classList.toggle("collapsed");
+        e.currentTarget.classList.toggle("active", !closed);
       });
 
-      ui.exportBtn.addEventListener("click", exportPng);
-      ui.exportMobileBtn.addEventListener("click", exportPng);
-
-      ui.inspectClickBtn.addEventListener("click", (e) => {
-        state.clickInspect = !state.clickInspect;
-        e.currentTarget.classList.toggle("active", state.clickInspect);
-        if (!state.clickInspect) ui.langCard.classList.add("hidden");
+      ui.frontViewBtn.addEventListener("click", () => setView(0, 0));
+      ui.backViewBtn.addEventListener("click", () => setView(Math.PI, 0));
+      ui.orbitBtn.addEventListener("click", (e) => {
+        state.autoOrbit = !state.autoOrbit;
+        e.currentTarget.classList.toggle("active", state.autoOrbit);
+      });
+      ui.resetViewBtn.addEventListener("click", () => {
+        setView(0, 0);
+        setZoom(1.0);
+        ui.langCard.classList.add("hidden");
       });
 
       ui.fidelitySlider.addEventListener("input", (e) => {
         state.fidelity = Number(e.target.value);
         ui.fidelityVal.textContent = `${Math.round(state.fidelity * 100)}%`;
-        updateShellUniform("uFidelity", state.fidelity);
+        updateUniform("uFidelity", state.fidelity);
       });
-
-      ui.bgDimSlider.addEventListener("input", (e) => {
-        state.bgDim = Number(e.target.value);
-        ui.bgDimVal.textContent = `${Math.round(state.bgDim * 100)}%`;
-        updateShellUniform("uBgDim", state.bgDim);
+      ui.brightnessSlider.addEventListener("input", (e) => {
+        state.brightness = Number(e.target.value);
+        ui.brightnessVal.textContent = state.brightness.toFixed(2);
+        updateUniform("uGain", state.brightness);
       });
-
-      ui.starDensitySlider.addEventListener("input", (e) => {
-        state.starGain = Number(e.target.value);
-        ui.starDensityVal.textContent = `${Math.round(state.starGain * 100)}%`;
-        syncStarUniforms();
+      ui.shellDepth.addEventListener("input", (e) => ui.depthVal.textContent = e.target.value);
+      ui.shellDepth.addEventListener("change", (e) => {
+        state.shellDepth = Number(e.target.value);
+        if (state.sourceImg) buildSculpture();
+      });
+      ui.gridCols.addEventListener("input", (e) => ui.colsVal.textContent = e.target.value);
+      ui.gridCols.addEventListener("change", (e) => {
+        state.gridCols = Number(e.target.value);
+        if (state.sourceImg) buildSculpture();
       });
 
       ui.starsBtn.addEventListener("click", (e) => {
         state.starsOn = !state.starsOn;
+        starfield.visible = state.starsOn;
         e.currentTarget.classList.toggle("active", state.starsOn);
-        syncStarUniforms();
+        e.currentTarget.textContent = state.starsOn ? "Stars On" : "Stars Off";
       });
-
-      ui.brightnessSlider.addEventListener("input", (e) => {
-        state.brightness = Number(e.target.value);
-        ui.brightnessVal.textContent = state.brightness.toFixed(2);
-        updateShellUniform("uGain", state.brightness);
-      });
-
-      ui.zoomInBtn.addEventListener("click", () => setZoom(state.zoom * 1.25));
-      ui.zoomOutBtn.addEventListener("click", () => setZoom(state.zoom / 1.25));
-
-      const rebuildSliders = [
-        [ui.curvatureSlider, "curvature", "curvatureVal", (v) => `${Math.round(v * 100)}%`],
-        [ui.gridCols, "gridCols", "colsVal", (v) => String(v)],
-        [ui.shellDepth, "shellDepth", "depthVal", (v) => String(v)],
-        [ui.contrast, "contrast", "contrastVal", (v) => v.toFixed(2)]
-      ];
-      for (const [el, key, valId, fmt] of rebuildSliders) {
-        el.addEventListener("change", (e) => {
-          const val = Number(e.target.value);
-          state[key] = val;
-          $(valId).textContent = fmt(val);
-          if (state.sourceImg) buildSculpture();
-        });
-        el.addEventListener("input", (e) => {
-          $(valId).textContent = fmt(Number(e.target.value));
-        });
-      }
-
-      ui.frontViewBtn.addEventListener("click", () => setCameraYawPitch(0, 0));
-      ui.backViewBtn.addEventListener("click", () => setCameraYawPitch(Math.PI, 0));
-      ui.orbitBtn.addEventListener("click", (e) => {
-        state.autoOrbit = !state.autoOrbit;
-        e.currentTarget.classList.toggle("active", state.autoOrbit);
-      });
-
-      ui.backShellBtn.addEventListener("click", (e) => {
-        state.backShell = !state.backShell;
-        e.currentTarget.classList.toggle("active", state.backShell);
-        if (state.sourceImg) buildSculpture();
-      });
-
       ui.auraBtn.addEventListener("click", (e) => {
         state.glowBlend = !state.glowBlend;
         e.currentTarget.classList.toggle("active", state.glowBlend);
         const blend = state.glowBlend ? THREE.AdditiveBlending : THREE.NormalBlending;
-        for (const mesh of [frontInstanced, backInstanced]) {
-          if (!mesh) continue;
-          mesh.material.blending = blend;
-          mesh.material.needsUpdate = true;
+        for (const m of [frontInstanced, backInstanced]) {
+          if (m) { m.material.blending = blend; m.material.needsUpdate = true; }
         }
       });
-
+      ui.exportBtn.addEventListener("click", () => {
+        renderer.render(scene, camera);
+        const a = document.createElement("a");
+        a.download = "love-3d.png";
+        a.href = ui.canvas.toDataURL("image/png");
+        a.click();
+      });
       ui.replayBtn.addEventListener("click", () => { if (state.sourceImg) triggerAssemble(); });
-
-      ui.resetBtn.addEventListener("click", () => {
-        Object.assign(state, CONFIG.defaults);
-        state.target.x = 0; state.target.y = 0;
-        ui.langCard.classList.add("hidden");
-        syncControlsFromState();
-        if (state.sourceImg) {
-          buildSculpture();
-          triggerAssemble();
-        }
-      });
-
       ui.fileInput.addEventListener("change", (e) => loadFile(e.target.files?.[0]));
-      window.addEventListener("dragover", (e) => e.preventDefault());
-      window.addEventListener("drop", (e) => {
-        e.preventDefault();
-        loadFile(e.dataTransfer?.files?.[0]);
-      });
     }
 
     function animate(now) {
       if (state.autoOrbit && state.sourceImg) state.target.y += CONFIG.orbitSpeed;
-
       state.cur.x += (state.target.x - state.cur.x) * 0.1;
       state.cur.y += (state.target.y - state.cur.y) * 0.1;
       state.cur.z += (state.target.z - state.cur.z) * 0.1;
 
       camera.position.z = state.cur.z;
       starfield.material.uniforms.uTime.value = now * 0.001;
-      starfield.rotation.y = now * 0.00004 + state.cur.y * 0.22;
-      starfield.rotation.x = state.cur.x * 0.18;
+      starfield.rotation.y = now * 0.00004 + state.cur.y * 0.2;
+      starfield.rotation.x = state.cur.x * 0.16;
 
       const degY = ((Math.round((state.cur.y * 180) / Math.PI) % 360) + 360) % 360;
-      const degX = ((Math.round((state.cur.x * 180) / Math.PI) % 360) + 360) % 360;
-      const isBackSide = degY > 90 && degY < 270;
+      const isBack = degY > 90 && degY < 270;
 
       if (frontInstanced && instanceCount > 0 && buffers) {
         sculptureGroup.rotation.x = state.cur.x;
         sculptureGroup.rotation.y = state.cur.y;
-
         const p = state.isAssembling ? clamp((now - state.animStart) / CONFIG.assembleMs, 0, 1) : 1;
         if (state.isAssembling) {
           for (let i = 0; i < instanceCount; i++) {
-            const i3 = i * 3;
-            const lt = clamp((p - (i % 24) * 0.006) / 0.85, 0, 1);
-            const e = easeOutQuint(lt);
+            const i3 = i * 3, e = easeOutQuint(clamp((p - (i % 24) * 0.006) / 0.85, 0, 1));
             const sx = buffers.startPos[i3], sy = buffers.startPos[i3 + 1], sz = buffers.startPos[i3 + 2];
             const tx = buffers.targetFrontPos[i3], ty = buffers.targetFrontPos[i3 + 1], tz = buffers.targetFrontPos[i3 + 2];
-
             dummy.position.set(sx + (tx - sx) * e, sy + (ty - sy) * e, sz + (tz - sz) * e);
             dummy.rotation.set(0, 0, 0);
             dummy.scale.set(buffers.scaleXY[i * 2], buffers.scaleXY[i * 2 + 1], 1);
             dummy.updateMatrix();
             frontInstanced.setMatrixAt(i, dummy.matrix);
-
-            if (backInstanced) {
-              const bz = buffers.targetBackPos[i3 + 2];
-              dummy.position.set(sx + (tx - sx) * e, sy + (ty - sy) * e, sz + (bz - sz) * e);
-              dummy.rotation.set(0, Math.PI, 0);
-              dummy.updateMatrix();
-              backInstanced.setMatrixAt(i, dummy.matrix);
-            }
+            const bz = buffers.targetBackPos[i3 + 2];
+            dummy.position.set(sx + (tx - sx) * e, sy + (ty - sy) * e, sz + (bz - sz) * e);
+            dummy.rotation.set(0, Math.PI, 0);
+            dummy.updateMatrix();
+            backInstanced.setMatrixAt(i, dummy.matrix);
           }
           frontInstanced.instanceMatrix.needsUpdate = true;
-          if (backInstanced) backInstanced.instanceMatrix.needsUpdate = true;
+          backInstanced.instanceMatrix.needsUpdate = true;
           if (p >= 1) state.isAssembling = false;
         }
-
-        frontInstanced.material.uniforms.uOpacity.value = isBackSide ? 0.22 : 1.0;
-        if (backInstanced) backInstanced.material.uniforms.uOpacity.value = isBackSide ? 0.96 : 0.22;
+        frontInstanced.material.uniforms.uOpacity.value = isBack ? 0.22 : 1.0;
+        backInstanced.material.uniforms.uOpacity.value = isBack ? 0.96 : 0.22;
       }
-
-      ui.hudYaw.textContent = `${degY}°`;
-      ui.hudPitch.textContent = `${degX}°`;
 
       renderer.render(scene, camera);
       requestAnimationFrame(animate);
     }
 
     resize();
-    syncControlsFromState();
     bindEvents();
     requestAnimationFrame(animate);
   </script>
