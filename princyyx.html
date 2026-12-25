@@ -1200,7 +1200,6 @@
           ui.orbitBtn.classList.remove("active");
           const dx = e.clientX - lastX;
           const dy = e.clientY - lastY;
-          // Flip horizontal drag sign when upside-down so 360° tumbling feels natural
           const cosPitch = Math.cos(state.target.x);
           const yawSign = cosPitch >= 0 ? 1 : -1;
           state.target.y += dx * CONFIG.dragSensitivity * yawSign;
